@@ -6,15 +6,22 @@ import { GitHubIcon, ExternalLinkIcon } from './Icons'
 function ProjectCard({ project }) {
   const links = [
     ...(project.repos ?? []).map((repo) => ({ ...repo, Icon: GitHubIcon })),
-    ...(project.demo ? [{ label: 'Démo', url: project.demo, Icon: ExternalLinkIcon }] : []),
+    ...(project.demo ? [{ label: 'Voir le site', url: project.demo, Icon: ExternalLinkIcon }] : []),
   ]
 
   return (
     <article className="project-card">
-      <div className="project-cover" style={{ background: project.gradient }}>
-        <span className="project-emoji" aria-hidden="true">
-          {project.emoji}
-        </span>
+      <div
+        className="project-cover"
+        style={project.image ? undefined : { background: project.gradient }}
+      >
+        {project.image ? (
+          <img src={project.image} alt={`Aperçu du projet ${project.title}`} loading="lazy" />
+        ) : (
+          <span className="project-emoji" aria-hidden="true">
+            {project.emoji}
+          </span>
+        )}
         {links.length > 0 && (
           <div className="project-cover-links">
             {links.map(({ label, url, Icon }) => (

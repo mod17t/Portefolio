@@ -8,7 +8,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {portfolio.name} — Tous droits réservés.
         </p>
         <p className="footer-made">
-          Conçu et développé avec <span aria-hidden="true">⚛️</span> ReactJS
+          Conçu et développé avec ReactJS
         </p>
       </div>
     </footer>
