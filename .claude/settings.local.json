@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "PowerShell(node --version)",
-      "PowerShell(npm --version)",
-      "PowerShell(git clone --depth 1 https://github.com/mod17t/GRYN \"$env:TEMP\\\\gryn-clone\" 2>&1 | Select-Object -Last 2; Get-ChildItem \"$env:TEMP\\\\gryn-clone\" | Select-Object Name)"
-    ]
-  }
-}
