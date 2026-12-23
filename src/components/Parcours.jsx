@@ -4,7 +4,8 @@ import Liens from './Liens'
 
 function Etape({ etape }) {
   const [ouverte, setOuverte] = useState(Boolean(etape.ouverte))
-  const { id, annee, precision, titre, resume, textes, liens, image } = etape
+  const { id, annee, precision, titre, resume, texte, points, technos, liens, image } = etape
+  const detaillee = Boolean(texte || points)
 
   return (
     <li className={ouverte ? 'etape ouverte' : 'etape'}>
@@ -13,7 +14,7 @@ function Etape({ etape }) {
       </p>
       <span className="point" aria-hidden="true" />
       <div className="corps">
-        {textes ? (
+        {detaillee ? (
           <h3>
             <button
               type="button"
@@ -29,12 +30,18 @@ function Etape({ etape }) {
           <h3>{titre}</h3>
         )}
         <p className="resume">{resume}</p>
-        {textes && (
+        {detaillee && (
           <div className="detail" id={`detail-${id}`}>
             <div>
-              {textes.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
+              {texte && <p>{texte}</p>}
+              {points && (
+                <ul>
+                  {points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
+              {technos && <p className="technos">{technos}</p>}
               {liens && <Liens liens={liens} />}
               {image && <img {...image} />}
             </div>

@@ -6,7 +6,7 @@ export const portfolio = {
   nom: 'Modibo Toure',
   titre: 'Développeur à Lyon',
   intro:
-    "En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et l'application mobile React Native. Je prépare en parallèle un Bachelor Concepteur Développeur d'Applications Numériques à l'IPI Lyon.",
+    "En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et l'application mobile React Native. Je prépare en parallèle un Bachelor Concepteur Développeur d'Applications Numériques à l'IPI Lyon. Ce qui me passionne : le développement d'applications, le DevOps et le Cloud.",
 
   email: 'm.toure11@edu.igensia.com',
 
@@ -23,14 +23,19 @@ export const portfolio = {
   ],
 
   // Les étapes du fil, de la plus ancienne à la plus récente.
-  // Avec `textes`, l'étape s'ouvre au clic. `ouverte` : dépliée au chargement.
+  // Avec `texte` ou `points`, l'étape s'ouvre au clic. `ouverte` : dépliée au chargement.
   parcours: [
     {
       id: 'licence',
       annee: '2023',
       precision: 'Bamako',
       titre: 'Licence Business Intelligence',
-      resume: "1re année à l'Université Internationale Privée d'Excellence.",
+      resume: "1re année à l'Université Internationale Privée d'Excellence, d'octobre 2023 à juin 2024.",
+      points: [
+        'Algorithmique et structures de données',
+        'Architecture réseaux',
+        'Mathématiques : algèbre linéaire, probabilités et statistiques',
+      ],
     },
     {
       id: 'bachelor',
@@ -38,17 +43,30 @@ export const portfolio = {
       precision: 'Lyon',
       titre: "Bachelor Concepteur Développeur d'Applications Numériques",
       resume: "À l'IPI Lyon, depuis octobre 2024.",
+      texte:
+        'Une formation de développeur full stack et DevOps, avec une immersion progressive en entreprise.',
+      points: [
+        'Développement front\u2060-\u2060end et back\u2060-\u2060end',
+        "Conception d'applications sécurisées, programmation orientée objet",
+        'Méthodologie DevOps, déploiement et qualité du code',
+        'Méthodes Agile, versioning avec Git et GitHub',
+      ],
     },
     {
       id: 'aesmaly',
       annee: '2026',
       precision: 'Avril à juin',
       titre: 'AESMALY',
-      resume: 'Développeur web, stage',
-      textes: [
-        "Le site de l'Association des Étudiants et Jeunes Maliens de Lyon, conçu, développé et mis en ligne.",
-        'Interface en React et Tailwind CSS, conteneur Docker avec Nginx, déploiement continu sur un VPS avec Dokploy.',
+      resume: 'Développeur web, stage à Lyon',
+      ouverte: true,
+      texte:
+        "J'ai conçu, développé et déployé le site de l'Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les prises de contact.",
+      points: [
+        "Développement de l'interface avec React et Tailwind CSS",
+        'Conteneurisation avec Docker et Nginx',
+        'Déploiement continu sur un VPS avec Dokploy',
       ],
+      technos: 'React, Tailwind CSS, Docker, Nginx, Dokploy',
       liens: [
         { nom: 'Voir aesmaly.com', url: 'https://aesmaly.com' },
         { nom: 'Lire le code sur GitHub', url: 'https://github.com/mod17t/AESMALY' },
@@ -60,24 +78,33 @@ export const portfolio = {
       annee: '2026',
       precision: 'Depuis août',
       titre: 'GAC Software',
-      resume: 'Développeur en alternance',
+      resume: 'Développeur en alternance à Lyon',
       ouverte: true,
-      textes: [
-        "Un logiciel SaaS de gestion de flotte automobile : le back\u2060-\u2060end en PHP (Zend Framework, Symfony) et l'application mobile en React Native.",
-        "Analyse et correction d'anomalies, conception technique et développement des évolutions, mise en place de nouvelles fonctionnalités.",
+      texte:
+        "Chez cet éditeur de plus de 150 salariés, je participe à la conception technique, au développement et à la maintenance d'un logiciel SaaS de gestion de flotte automobile. Je travaille sur le back\u2060-\u2060end et sur l'application mobile.",
+      points: [
+        "Tickets d'anomalie : analyse et correction de bugs",
+        "Tickets d'évolution : conception technique et développement des changements demandés",
+        'Mise en place de nouvelles fonctionnalités',
       ],
+      technos: 'PHP (Zend Framework, Symfony), JavaScript (React Native), MySQL',
     },
     {
       id: 'detex',
       annee: '2026',
-      precision: 'à 2027, en cours',
+      precision: 'Depuis octobre',
       titre: 'DeteX',
-      resume: 'Projet académique',
-      textes: [
-        "Un logiciel de vidéosurveillance qui analyse les flux de caméras, détecte les objets choisis par le gestionnaire et l'alerte par e\u2060-\u2060mail.",
-        "Les accès sont tracés, la conservation est limitée et il n'y a aucune reconnaissance faciale. Le cahier des charges prévoit 500 caméras, 40 gestionnaires et une alerte en moins d'une minute.",
-        'Python, YOLO, React, PostgreSQL et UML.',
+      resume: "Logiciel de détection d'objets par caméra, projet académique en cours",
+      ouverte: true,
+      texte:
+        "Un logiciel de vidéosurveillance intelligente : il analyse les flux de caméras, détecte les objets choisis par le gestionnaire et l'alerte par e\u2060-\u2060mail.",
+      points: [
+        'Détection réglable caméra par caméra : port du casque, téléphone, vélo, trottinette',
+        'Règles horaires et alertes que le gestionnaire active lui\u2060-\u2060même',
+        'Sécurité et RGPD : accès cloisonnés et tracés, conservation limitée, aucune reconnaissance faciale',
+        "Cahier des charges : 500 caméras, 40 gestionnaires, une alerte en moins d'une minute",
       ],
+      technos: 'Python, YOLO, React, PostgreSQL, UML',
     },
   ],
 
@@ -97,5 +124,11 @@ export const portfolio = {
     },
   ],
 
-  langues: 'Français, langue maternelle. Anglais, niveau C2.',
+  complements: [
+    { titre: 'Langues', texte: 'Français, langue maternelle. Anglais, niveau C2.' },
+    {
+      titre: "Centres d'intérêt",
+      texte: 'Basketball, course à pied, et des challenges de code sur LeetCode et Codewars.',
+    },
+  ],
 }

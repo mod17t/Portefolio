@@ -16,7 +16,14 @@ export default function Competences() {
           </div>
         ))}
       </div>
-      <p className="langues">{portfolio.langues}</p>
+      <dl>
+        {portfolio.complements.map(({ titre, texte }) => (
+          <div key={titre}>
+            <dt>{titre}</dt>
+            <dd>{texte}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

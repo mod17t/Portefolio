@@ -410,6 +410,37 @@ h1 span {
   margin-top: 14px;
 }
 
+.detail ul {
+  max-width: 41em;
+  margin-top: 12px;
+}
+
+.detail li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.detail li + li {
+  margin-top: 6px;
+}
+
+.detail li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terre);
+}
+
+.detail .technos {
+  color: var(--ardoise);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
 /* Laisse la place au contour de focus, que overflow couperait */
 .detail .liens {
   padding: 5px;
@@ -417,6 +448,7 @@ h1 span {
 }
 
 .detail img {
+  max-width: 560px;
   margin-top: 18px;
   border: 1px solid var(--filet);
   border-radius: 8px;
@@ -451,9 +483,18 @@ h1 span {
   line-height: 1.95;
 }
 
-.langues {
-  margin-top: 34px;
-  color: var(--gris);
+.competences dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-top: 48px;
+}
+
+.competences dt {
+  margin-bottom: 4px;
+  color: var(--ardoise);
+  font-size: 14.5px;
+  font-weight: 600;
 }
 
 /* Contact */
@@ -570,7 +611,8 @@ footer {
     gap: 32px 24px;
   }
 
-  .contact {
+  .contact,
+  .competences dl {
     grid-template-columns: minmax(0, 1fr);
   }
 }
