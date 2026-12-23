@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { portfolio } from '../data/portfolio'
+import Liens from './Liens'
 
-const VIDE = { name: '', email: '', title: '', message: '' }
+const VIDE = { name: '', email: '', message: '' }
+const SUJET = 'Message depuis le portfolio'
 
 export default function Contact() {
   const [form, setForm] = useState(VIDE)
@@ -20,7 +22,7 @@ export default function Contact() {
     setEtat('envoi')
     try {
       // Les clés correspondent aux variables {{name}} {{email}} {{title}} {{message}} du modèle EmailJS
-      await emailjs.send(serviceId, templateId, form, { publicKey })
+      await emailjs.send(serviceId, templateId, { ...form, title: SUJET }, { publicKey })
       setEtat('envoye')
       setForm(VIDE)
     } catch (erreur) {
@@ -37,44 +39,40 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="contact">
-      <div className="contact-texte">
-        <h2>Écrivez&#8288;-&#8288;moi</h2>
-        <p className="grand">
-          <a href={`mailto:${portfolio.email}`} className="lien">
+    <section className="bas" id="contact">
+      <div className="cadre contact">
+        <div>
+          <h2>Contact</h2>
+          <a className="email" href={`mailto:${portfolio.email}`}>
             {portfolio.email}
           </a>
-        </p>
-        <p className="liens">
-          {portfolio.liens.map((l) => (
-            <a key={l.url} href={l.url} className="lien" target="_blank" rel="noreferrer">
-              {l.nom}
-            </a>
-          ))}
-        </p>
-      </div>
-
-      <form onSubmit={envoyer}>
-        {champ('name', 'Votre nom', { type: 'text', autoComplete: 'name', maxLength: 60 })}
-        {champ('email', 'Votre e-mail', { type: 'email', autoComplete: 'email' })}
-        {champ('title', 'Sujet', { type: 'text' })}
-        <div className="champ">
-          <label htmlFor="c-message">Message</label>
-          <textarea id="c-message" name="message" rows={5} required value={form.message} onChange={changer} />
+          <Liens liens={portfolio.liens} />
         </div>
-        <button type="submit" className="bouton" disabled={etat === 'envoi'}>
-          {etat === 'envoi' ? 'Envoi en cours…' : 'Envoyer le message'}
-        </button>
-        <p className="retour" role="status">
-          {etat === 'envoye' && 'Message envoyé. Je vous réponds par e-mail.'}
-          {etat === 'erreur' && (
-            <>
-              Le message n’est pas parti. Réessayez, ou écrivez directement à{' '}
-              <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>.
-            </>
-          )}
-        </p>
-      </form>
+
+        <form onSubmit={envoyer}>
+          {champ('name', 'Nom', { type: 'text', autoComplete: 'name', maxLength: 60 })}
+          {champ('email', 'E\u2060-\u2060mail', { type: 'email', autoComplete: 'email' })}
+          <div className="champ">
+            <label htmlFor="c-message">Message</label>
+            <textarea id="c-message" name="message" required value={form.message} onChange={changer} />
+          </div>
+          <button type="submit" className="bouton" disabled={etat === 'envoi'}>
+            {etat === 'envoi' ? 'Envoi en cours…' : 'Envoyer le message'}
+          </button>
+          <p className="retour" role="status">
+            {etat === 'envoye' && 'Message envoyé. Je vous réponds par e-mail.'}
+            {etat === 'erreur' && (
+              <>
+                Le message n’est pas parti. Réessayez, ou écrivez directement à{' '}
+                <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>.
+              </>
+            )}
+          </p>
+        </form>
+      </div>
+      <footer className="cadre">
+        © {new Date().getFullYear()} {portfolio.nom}, Lyon
+      </footer>
     </section>
   )
 }

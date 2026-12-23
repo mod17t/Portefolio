@@ -1,32 +1,22 @@
-import { portfolio } from './data/portfolio'
-import Entete from './components/Entete'
 import Accueil from './components/Accueil'
-import Experience from './components/Experience'
-import Projet from './components/Projet'
+import Parcours from './components/Parcours'
 import Competences from './components/Competences'
-import Formation from './components/Formation'
 import Contact from './components/Contact'
+import Fil from './components/Fil'
 
 export default function App() {
   return (
-    <>
-      <a href="#contenu" className="evitement">
+    <div className="page">
+      <a href="#parcours" className="evitement">
         Aller au contenu
       </a>
-      <Entete />
-      <main id="contenu">
-        <Accueil />
-        <Experience />
-        <Projet />
+      <Accueil />
+      <main>
+        <Parcours />
         <Competences />
-        <Formation />
         <Contact />
       </main>
-      <footer>
-        <p>
-          © {new Date().getFullYear()} {portfolio.nom}. Objets 3D dessinés en code avec three.js.
-        </p>
-      </footer>
-    </>
+      <Fil />
+    </div>
   )
 }
