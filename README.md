@@ -1,6 +1,6 @@
 # Portfolio de Modibo Toure
 
-Site en ligne : https://mod17t.vercel.app
+Site en ligne : https://modibo-toure.vercel.app
 
 React 19, Vite, CSS natif, police Montserrat, formulaire de contact avec EmailJS.
 
