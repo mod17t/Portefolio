@@ -24,7 +24,7 @@ export default function App() {
       </main>
       <footer>
         <p>
-          © {new Date().getFullYear()} {portfolio.nom}. Motifs inspirés du bogolan, dessinés en code.
+          © {new Date().getFullYear()} {portfolio.nom}. Objets 3D dessinés en code avec three.js.
         </p>
       </footer>
     </>

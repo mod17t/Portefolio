@@ -2,10 +2,11 @@
 
 Site en ligne : https://mod17t.vercel.app
 
-React 19 et Vite, CSS natif, formulaire de contact avec EmailJS.
+React 19, Vite, three.js, CSS natif, formulaire de contact avec EmailJS.
 
 - `src/data/portfolio.js` : tout le contenu du site.
-- `src/lib/bogolan.js` : les motifs et la composition de la toile.
+- `src/scene/` : les objets 3D de la vitrine, construits en code avec three.js.
+- `outils/rendre.mjs` : recalcule les images des objets après une modification.
 - `src/index.css` : couleurs, typographie et mise en page.
 
 ```bash

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { portfolio } from '../data/portfolio'
-import BandeNom from './BandeNom'
 
 const VIDE = { name: '', email: '', title: '', message: '' }
 
@@ -38,9 +37,9 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="section indigo contact">
+    <section id="contact" className="contact">
       <div className="contact-texte">
-        <h2>Écrivez-moi</h2>
+        <h2>Écrivez&#8288;-&#8288;moi</h2>
         <p className="grand">
           <a href={`mailto:${portfolio.email}`} className="lien">
             {portfolio.email}
@@ -57,14 +56,6 @@ export default function Contact() {
 
       <form onSubmit={envoyer}>
         {champ('name', 'Votre nom', { type: 'text', autoComplete: 'name', maxLength: 60 })}
-        <div className="signature">
-          <BandeNom nom={form.name.trim().slice(0, 18) || portfolio.nom} />
-          <p>
-            {form.name.trim()
-              ? 'Votre nom, une lettre par motif.'
-              : 'Mon nom, une lettre par motif. Écrivez le vôtre pour voir sa bande.'}
-          </p>
-        </div>
         {champ('email', 'Votre e-mail', { type: 'email', autoComplete: 'email' })}
         {champ('title', 'Sujet', { type: 'text' })}
         <div className="champ">

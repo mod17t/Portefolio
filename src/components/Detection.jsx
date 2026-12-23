@@ -1,79 +1,62 @@
 import { useState } from 'react'
-import { MOTIFS, hasard } from '../lib/bogolan'
-import { FormesMotif } from './Motif'
+import image from '../assets/objet-detection.webp'
+import images from '../data/images.json'
 
-const COLONNES = 8
-const RANGS = 5
-const alea = hasard(27)
-const GRILLE = Array.from({ length: COLONNES * RANGS }, (_, i) => ({
-  x: i % COLONNES,
-  y: Math.floor(i / COLONNES),
-  motif: Math.floor(alea() * MOTIFS.length),
-  graine: i + 1,
-}))
+const { cadres, ...dimensions } = images.detection // cadres : gauche, haut, largeur, hauteur, en %
+const OBJETS = [
+  { cle: 'casque', nom: 'Casque' },
+  { cle: 'telephone', nom: 'Téléphone' },
+  { cle: 'velo', nom: 'Vélo' },
+  { cle: 'trottinette', nom: 'Trottinette' },
+].map((o) => ({ ...o, cadre: cadres[o.cle] }))
 
-// On propose les motifs les plus présents dans la grille
-const CIBLES = MOTIFS.map((m, index) => ({
-  index,
-  nom: m.nom,
-  total: GRILLE.filter((c) => c.motif === index).length,
-}))
-  .sort((a, b) => b.total - a.total)
-  .slice(0, 4)
-
-/** Illustration du principe : on choisit un objet, les cadres le repèrent partout. */
+/** Illustration du principe : on choisit les objets, la caméra les encadre. */
 export default function Detection() {
-  const [cible, setCible] = useState(CIBLES[0])
-  const trouves = GRILLE.filter((c) => c.motif === cible.index)
+  const [choisis, setChoisis] = useState(['casque'])
+
+  const basculer = (cle) =>
+    setChoisis((c) => (c.includes(cle) ? c.filter((x) => x !== cle) : [...c, cle]))
 
   return (
-    <figure className="detection">
-      <svg
-        viewBox={`-0.1 -0.1 ${COLONNES + 0.2} ${RANGS + 0.2}`}
-        role="img"
-        aria-label={`Grille de motifs, ${trouves.length} motifs « ${cible.nom} » encadrés`}
-      >
-        {GRILLE.map((c) => (
-          <g
-            key={c.graine}
-            transform={`translate(${c.x + 0.2} ${c.y + 0.2}) scale(0.6)`}
-            className={c.motif === cible.index ? 'objet objet-vu' : 'objet'}
-          >
-            <FormesMotif index={c.motif} graine={c.graine} />
-          </g>
-        ))}
-        {trouves.map((c, i) => (
-          <rect
-            key={`${cible.index}-${c.graine}`}
-            x={c.x + 0.05}
-            y={c.y + 0.05}
-            width="0.9"
-            height="0.9"
-            className="cadre"
-            style={{ animationDelay: `${i * 60}ms` }}
-          />
-        ))}
-      </svg>
-      <figcaption>
-        <div className="cibles" role="group" aria-label="Motif à repérer">
-          {CIBLES.map((c) => (
+    <div className="detection">
+      <div className="detection-choix">
+        <h3 id="choix">Que doit repérer la caméra ?</h3>
+        <div role="group" aria-labelledby="choix">
+          {OBJETS.map((o) => (
             <button
-              key={c.index}
+              key={o.cle}
               type="button"
-              aria-pressed={c.index === cible.index}
-              onClick={() => setCible(c)}
+              aria-pressed={choisis.includes(o.cle)}
+              onClick={() => basculer(o.cle)}
             >
-              {c.nom}
+              {o.nom}
             </button>
           ))}
         </div>
-        <p>
-          <span aria-live="polite">
-            {trouves.length} motifs « {cible.nom} » repérés.
-          </span>{' '}
-          Illustration du principe, pas une capture du logiciel.
-        </p>
-      </figcaption>
-    </figure>
+        <p>Illustration du principe, pas une capture du logiciel.</p>
+      </div>
+      <div className="detection-image">
+        <img
+          src={image}
+          alt="Un vélo, un casque, un téléphone, une trottinette et un ballon posés au sol"
+          {...dimensions}
+          loading="lazy"
+        />
+        {OBJETS.filter((o) => choisis.includes(o.cle)).map((o) => (
+          <span
+            key={o.cle}
+            className="cadre"
+            style={{
+              left: `${o.cadre[0]}%`,
+              top: `${o.cadre[1]}%`,
+              width: `${o.cadre[2]}%`,
+              height: `${o.cadre[3]}%`,
+            }}
+          >
+            <span>{o.nom}</span>
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }

@@ -1,17 +1,24 @@
-import aesmalyOrdinateur from '../assets/aesmaly-ordinateur.webp'
-import aesmalyMobile from '../assets/aesmaly-mobile.webp'
+import imageGac from '../assets/objet-gac.webp'
+import imageAesmaly from '../assets/objet-aesmaly.webp'
+import imageDetex from '../assets/objet-detex.webp'
+import images from './images.json'
 
 // Tout le contenu du site est ici.
 // \u2060 empêche une coupure de ligne au milieu de « back-end ».
 export const portfolio = {
   nom: 'Modibo Toure',
-  prenom: 'Modibo',
-  nomFamille: 'Toure',
-  titre: 'Développeur',
+  titre: 'développeur à Lyon',
   intro:
     "En alternance chez GAC Software, à Lyon, je travaille sur le back\u2060-\u2060end PHP et l'application mobile React Native. Je prépare en parallèle un Bachelor Concepteur Développeur d'Applications Numériques à l'IPI Lyon.",
 
   email: 'm.toure11@edu.igensia.com',
+  // Les trois réalisations de la vitrine, de gauche à droite
+  vitrine: [
+    { lien: '#aesmaly', nom: 'AESMALY', detail: "Site d'une association", image: imageAesmaly },
+    { lien: '#gac', nom: 'GAC Software', detail: 'Flotte automobile, web et mobile', image: imageGac },
+    { lien: '#detex', nom: 'DeteX', detail: "Détection d'objets par caméra", image: imageDetex },
+  ],
+
   // PDF à placer dans public/, par exemple '/cv-modibo-toure.pdf'. Vide : le lien est masqué.
   cvUrl: '',
 
@@ -29,6 +36,7 @@ export const portfolio = {
 
   experiences: [
     {
+      id: 'gac',
       entreprise: 'GAC Software',
       lieu: 'Lyon',
       periode: "Depuis août 2026",
@@ -40,8 +48,10 @@ export const portfolio = {
         "Tickets d'évolution : conception technique et développement des changements demandés",
         'Mise en place de nouvelles fonctionnalités',
       ],
+      image: { src: imageGac, ...images.gac, alt: 'Une camionnette et un téléphone' },
     },
     {
+      id: 'aesmaly',
       entreprise: 'AESMALY',
       lieu: 'Lyon',
       periode: "D'avril à juin 2026",
@@ -53,11 +63,7 @@ export const portfolio = {
         'Conteneur Docker avec Nginx',
         'Déploiement continu sur un VPS avec Dokploy',
       ],
-      images: {
-        ordinateur: aesmalyOrdinateur,
-        mobile: aesmalyMobile,
-        alt: "Page d'accueil du site de l'AESMALY, sur ordinateur et sur mobile",
-      },
+      image: { src: imageAesmaly, ...images.aesmaly, alt: "Un écran qui affiche le site de l'AESMALY" },
       liens: [
         { nom: 'Voir aesmaly.com', url: 'https://aesmaly.com' },
         { nom: 'Lire le code sur GitHub', url: 'https://github.com/mod17t/AESMALY' },
@@ -67,6 +73,7 @@ export const portfolio = {
 
   projet: {
     nom: 'DeteX',
+    image: { src: imageDetex, ...images.detex, alt: 'Une caméra de surveillance' },
     etat: 'Projet académique en cours, 2026-2027',
     texte:
       "Un logiciel de vidéosurveillance qui analyse les flux de caméras, détecte les objets choisis par le gestionnaire et l'alerte par e-mail.",

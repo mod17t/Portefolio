@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { portfolio } from '../data/portfolio'
-import Motif from './Motif'
 
 const SECTIONS = [
   ['#experience', 'Expérience'],
@@ -23,7 +22,6 @@ export default function Entete() {
   return (
     <header className="entete">
       <a href="#accueil" className="marque" onClick={() => setOuvert(false)}>
-        <Motif index={0} graine={3} />
         {portfolio.nom}
       </a>
       <button

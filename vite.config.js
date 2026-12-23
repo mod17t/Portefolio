@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+    strictPort: true,
     // Respecte le port attribué par l'environnement (préview), sinon défaut Vite
     port: process.env.PORT ? Number(process.env.PORT) : undefined,
   },
