@@ -1,31 +1,42 @@
 import { portfolio } from '../data/portfolio'
-import Reveal from './Reveal'
 
 export default function Experience() {
   return (
-    <section id="parcours" className="section section-alt">
-      <div className="container">
-        <Reveal>
-          <p className="section-kicker">Mon chemin</p>
-          <h2 className="section-title">Parcours</h2>
-        </Reveal>
-
-        <ol className="timeline">
-          {portfolio.experience.map((item, i) => (
-            <Reveal key={`${item.company}-${item.period}`} delay={i * 120}>
-              <li className="timeline-item">
-                <div className="timeline-dot" aria-hidden="true" />
-                <div className="timeline-card">
-                  <span className="timeline-period">{item.period}</span>
-                  <h3>{item.title}</h3>
-                  <p className="timeline-company">{item.company}</p>
-                  <p className="timeline-desc">{item.description}</p>
-                </div>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
+    <section id="experience" className="section coton">
+      <h2>Expérience</h2>
+      {portfolio.experiences.map((e) => (
+        <article key={e.entreprise} className="rang">
+          <div className="rang-repere">
+            <h3>{e.entreprise}</h3>
+            <p>{e.lieu}</p>
+            <p>{e.periode}</p>
+          </div>
+          <div className="rang-corps">
+            <h4>{e.poste}</h4>
+            <p className="grand">{e.texte}</p>
+            <ul className="puces">
+              {e.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            {e.liens && (
+              <p className="liens">
+                {e.liens.map((l) => (
+                  <a key={l.url} href={l.url} className="lien" target="_blank" rel="noreferrer">
+                    {l.nom}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+          {e.images && (
+            <div className="captures">
+              <img src={e.images.ordinateur} alt={e.images.alt} width="1600" height="900" loading="lazy" />
+              <img src={e.images.mobile} alt="" width="500" height="1000" loading="lazy" />
+            </div>
+          )}
+        </article>
+      ))}
     </section>
   )
 }

@@ -1,32 +1,32 @@
-import { useTheme } from './hooks/useTheme'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
+import { portfolio } from './data/portfolio'
+import Entete from './components/Entete'
+import Accueil from './components/Accueil'
 import Experience from './components/Experience'
+import Projet from './components/Projet'
+import Competences from './components/Competences'
+import Formation from './components/Formation'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
-import './App.css'
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme()
-
   return (
     <>
-      <a href="#accueil" className="skip-link">
+      <a href="#contenu" className="evitement">
         Aller au contenu
       </a>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
+      <Entete />
+      <main id="contenu">
+        <Accueil />
         <Experience />
+        <Projet />
+        <Competences />
+        <Formation />
         <Contact />
       </main>
-      <Footer />
+      <footer>
+        <p>
+          © {new Date().getFullYear()} {portfolio.nom}. Motifs inspirés du bogolan, dessinés en code.
+        </p>
+      </footer>
     </>
   )
 }
