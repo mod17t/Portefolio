@@ -20,6 +20,7 @@ export const portfolio = {
   cv: '/CV-Modibo-Toure.pdf',
 
   liens: [
+    { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/modibo-toure-005772347' },
     { nom: 'GitHub', url: 'https://github.com/mod17t' },
     { nom: 'Codewars', url: 'https://www.codewars.com/users/mod17t' },
   ],
