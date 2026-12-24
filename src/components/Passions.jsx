@@ -1,7 +1,9 @@
 import { portfolio } from '../data/portfolio'
+import Liens from './Liens'
 
 // Icônes au trait, sur une grille de 40
 const ICONES = {
+  code: <path d="M12 11 3 20l9 9M28 11l9 9-9 9M23 7l-6 26" />,
   cube: <path d="M20 5 33 12.5v15L20 35 7 27.5v-15ZM7 12.5 20 20l13-7.5M20 20v15" />,
   boucle: <path d="M33 17A14 14 0 0 0 8.5 12M7 23a14 14 0 0 0 24.5 5M8 5v7.5h7.5M32 35v-7.5h-7.5" />,
   etincelle: (
@@ -23,12 +25,16 @@ export default function Passions() {
         <h2>J’adore</h2>
       </div>
       <ul>
-        {portfolio.passions.map(({ icone, nom }) => (
+        {portfolio.passions.map(({ icone, nom, texte, liens }) => (
           <li key={icone} data-etape>
             <span className="galet" data-fil="point" aria-hidden="true">
               <svg viewBox="0 0 40 40">{ICONES[icone]}</svg>
             </span>
-            <p>{nom}</p>
+            <div className="passion">
+              <h3>{nom}</h3>
+              <p>{texte}</p>
+              {liens && <Liens liens={liens} />}
+            </div>
           </li>
         ))}
       </ul>

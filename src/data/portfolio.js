@@ -182,10 +182,40 @@ export const portfolio = {
 
   // Se lit à la suite de « J'adore »
   passions: [
-    { icone: 'cube', nom: 'construire des choses' },
-    { icone: 'boucle', nom: 'faire des automatisations' },
-    { icone: 'etincelle', nom: "explorer avec l'IA" },
-    { icone: 'ballon', nom: 'faire du basket' },
-    { icone: 'haltere', nom: 'aller à la salle' },
+    {
+      icone: 'code',
+      nom: 'relever des challenges de code',
+      texte:
+        "Sur LeetCode, sur Codewars et sur Level Up, la plateforme d'entraînement que j'ai développée avec Claude. Elle corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL.",
+      liens: [
+        { nom: 'Voir Level Up sur GitHub', url: 'https://github.com/mod17t/level-up' },
+        { nom: 'Mon profil Codewars', url: 'https://www.codewars.com/users/mod17t' },
+      ],
+    },
+    {
+      icone: 'cube',
+      nom: 'construire des choses',
+      texte: "Partir d'une idée et arriver à un outil qui sert : le site d'une association, un logiciel de détection d'objets, ma propre plateforme d'entraînement.",
+    },
+    {
+      icone: 'boucle',
+      nom: 'faire des automatisations',
+      texte: "Quand une tâche revient souvent, j'écris un skill ou je la planifie pour qu'elle se fasse sans moi.",
+    },
+    {
+      icone: 'etincelle',
+      nom: "explorer avec l'IA",
+      texte: "Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens.",
+    },
+    {
+      icone: 'ballon',
+      nom: 'faire du basket',
+      texte: "Pour le jeu, pour l'équipe et pour lâcher l'écran.",
+    },
+    {
+      icone: 'haltere',
+      nom: 'aller à la salle',
+      texte: 'Pour progresser séance après séance, avec de la régularité.',
+    },
   ],
 }
