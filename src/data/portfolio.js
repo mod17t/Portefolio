@@ -183,6 +183,12 @@ export const portfolio = {
   // Se lit à la suite de « J'adore »
   passions: [
     {
+      icone: 'sommet',
+      nom: 'le développement personnel',
+      texte:
+        "Je cherche à m'améliorer chaque jour et à devenir la meilleure version de moi-même. Apprendre, coder, construire, faire du sport : tout ce qui suit va dans ce sens.",
+    },
+    {
       icone: 'code',
       nom: 'relever des challenges de code',
       texte:

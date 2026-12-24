@@ -694,6 +694,10 @@ h1 span {
   line-height: 1.6;
 }
 
+.passions li:nth-child(even) .liens {
+  justify-content: flex-end;
+}
+
 .passion .liens a {
   color: var(--encre);
 }
@@ -930,6 +934,10 @@ footer {
     min-height: 116px;
     padding: 18px 0 18px 106px;
     text-align: left;
+  }
+
+  .passions li:nth-child(even) .liens {
+    justify-content: flex-start;
   }
 
   .passion h3 {

@@ -3,6 +3,7 @@ import Liens from './Liens'
 
 // Icônes au trait, sur une grille de 40
 const ICONES = {
+  sommet: <path d="M4 33 16 15l6 9 4-6 10 15ZM16 15V5l7 3-7 3" />,
   code: <path d="M12 11 3 20l9 9M28 11l9 9-9 9M23 7l-6 26" />,
   cube: <path d="M20 5 33 12.5v15L20 35 7 27.5v-15ZM7 12.5 20 20l13-7.5M20 20v15" />,
   boucle: <path d="M33 17A14 14 0 0 0 8.5 12M7 23a14 14 0 0 0 24.5 5M8 5v7.5h7.5M32 35v-7.5h-7.5" />,
