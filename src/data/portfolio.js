@@ -111,7 +111,7 @@ export const portfolio = {
   // `ou` : les étapes du parcours (id) où la compétence a servi. Il alimente les filtres.
   competences: [
     {
-      domaine: 'Back\u2060-\u2060end',
+      domaine: 'Je développe des back\u2060-\u2060ends',
       liste: [
         { nom: 'PHP', ou: ['gac'] },
         { nom: 'Zend Framework', ou: ['gac'] },
@@ -122,7 +122,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Front\u2060-\u2060end et mobile',
+      domaine: 'Je crée des interfaces web et mobiles',
       liste: [
         { nom: 'JavaScript', ou: ['gac', 'aesmaly'] },
         { nom: 'TypeScript' },
@@ -132,14 +132,14 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Bases de données',
+      domaine: 'Je travaille avec des bases de données',
       liste: [
         { nom: 'MySQL', ou: ['gac'] },
         { nom: 'PostgreSQL', ou: ['detex'] },
       ],
     },
     {
-      domaine: 'DevOps et cloud',
+      domaine: 'Je conteneurise et je déploie',
       liste: [
         { nom: 'Docker', ou: ['aesmaly'] },
         { nom: 'Nginx', ou: ['aesmaly'] },
@@ -148,7 +148,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Intelligence artificielle',
+      domaine: "J'automatise et j'explore l'IA",
       liste: [
         { nom: 'Harness (Claude, Antigravity)' },
         { nom: "Configuration d'agents" },
@@ -157,7 +157,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Conception et méthode',
+      domaine: "Je conçois et je m'organise",
       liste: [
         { nom: 'UML', ou: ['detex'] },
         { nom: 'Git', ou: ['gac'] },
@@ -176,9 +176,12 @@ export const portfolio = {
     { salut: 'Hello', code: 'en', nom: 'Anglais', niveau: 'Niveau C2, le plus élevé du cadre européen' },
   ],
 
-  interets: [
-    { icone: 'ballon', nom: 'Le basketball' },
-    { icone: 'chrono', nom: 'La course à pied' },
-    { icone: 'code', nom: 'Les challenges de code', detail: 'Sur LeetCode et Codewars' },
+  // Se lit à la suite de « J'adore »
+  passions: [
+    { icone: 'cube', nom: 'construire des choses' },
+    { icone: 'boucle', nom: 'faire des automatisations' },
+    { icone: 'etincelle', nom: "explorer avec l'IA" },
+    { icone: 'ballon', nom: 'faire du basket' },
+    { icone: 'haltere', nom: 'aller à la salle' },
   ],
 }

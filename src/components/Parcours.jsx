@@ -8,11 +8,11 @@ function Etape({ etape }) {
   const detaillee = Boolean(texte || points)
 
   return (
-    <li className={ouverte ? 'etape ouverte' : 'etape'}>
+    <li className={ouverte ? 'etape ouverte' : 'etape'} data-etape>
       <p className="date" data-apparait>
         <b>{annee}</b> <span>{precision}</span>
       </p>
-      <span className="point" aria-hidden="true" />
+      <span className="point" data-fil="point" aria-hidden="true" />
       <div className="corps" data-apparait>
         {detaillee ? (
           <h3>
@@ -61,6 +61,7 @@ export default function Parcours() {
           <Etape key={e.id} etape={e} />
         ))}
       </ol>
+      <span className="virage" data-fil="point" />
     </section>
   )
 }

@@ -41,12 +41,17 @@ export default function Contact() {
   return (
     <section className="bas" id="contact">
       <div className="cadre contact">
-        <div data-apparait>
-          <h2>Me contacter</h2>
-          <a className="email" href={`mailto:${portfolio.email}`}>
-            {portfolio.email}
-          </a>
-          <Liens liens={portfolio.liens} />
+        <div>
+          <h2 data-etape>
+            Me contacter
+            <span className="point" data-fil="point" aria-hidden="true" />
+          </h2>
+          <div data-apparait>
+            <a className="email" href={`mailto:${portfolio.email}`}>
+              {portfolio.email}
+            </a>
+            <Liens liens={portfolio.liens} />
+          </div>
         </div>
 
         <form onSubmit={envoyer} data-apparait style={{ '--rang': 1 }}>

@@ -1,17 +1,25 @@
-// Le fil : une courbe qui part du titre, traverse l'accueil puis relie les étapes
-// du parcours. Elle se dessine au défilement.
-const PAS = 400
+// Le fil : une rivière qui part du titre et traverse toute la page jusqu'au contact.
+// Elle avance au défilement et révèle chaque étape à son passage.
+//
+// Elle relie, dans l'ordre de la page, les éléments marqués data-fil :
+//   "point"   : elle passe par leur centre ;
+//   "passage" : elle les traverse de haut en bas, au milieu (sur mobile, elle longe leur gauche).
+// Ne pas animer la position de ces éléments ni de leurs parents : le tracé la mesure.
+const PAS = 900
 const MOBILE = 800 // même seuil que dans index.css
+const RAIL = 12 // axe du fil sur mobile, depuis le bord du contenu
 
 export function monterFil(svg, { calme }) {
   const [fond, trait] = svg.children
   const page = svg.parentElement
-  const trouver = (s) => page.querySelector(s)
-  const etapes = [...page.querySelectorAll('.etape')]
+  const jalons = [...page.querySelectorAll('[data-fil]')]
+  const titre = page.querySelector('.titre span')
+  const accueil = page.querySelector('.accueil')
+  const haut = page.querySelector('.haut')
 
   let longueur = 1
   let hauteurs = [] // hauteur atteinte par le fil à chaque pas
-  let reperes = [] // hauteur de chaque étape
+  let etapes = [] // { element, y }
   let avance = 0
   let image = 0
 
@@ -19,39 +27,50 @@ export function monterFil(svg, { calme }) {
     if (calme) avance = 1
     trait.style.strokeDashoffset = longueur * (1 - avance)
     const y = hauteurs[Math.round(avance * PAS)]
-    // Un attribut et non une classe : React réécrit className quand une étape s'ouvre
-    etapes.forEach((e, i) => e.toggleAttribute('data-atteinte', y >= reperes[i] - 2))
+    // Des attributs et non des classes : React réécrit className quand une étape s'ouvre
+    for (const { element, y: repere } of etapes) {
+      const atteinte = y >= repere - 2
+      element.toggleAttribute('data-atteinte', atteinte)
+      if (atteinte) element.toggleAttribute('data-passee', true) // reste visible si l'on remonte
+    }
   }
 
   const tracer = () => {
+    const mobile = window.innerWidth <= MOBILE
     const base = page.getBoundingClientRect()
-    const centre = (e) => {
-      const r = e.getBoundingClientRect()
-      return [r.left + r.width / 2 - base.left, r.top + r.height / 2 - base.top]
+    const points = []
+    etapes = []
+    for (const jalon of jalons) {
+      const r = jalon.getBoundingClientRect()
+      const y = r.top - base.top
+      if (jalon.dataset.fil === 'passage') {
+        const x = r.left - base.left + (mobile ? RAIL : r.width / 2)
+        points.push([x, y], [x, y + r.height])
+      } else {
+        points.push([r.left - base.left + r.width / 2, y + r.height / 2])
+        const element = jalon.closest('[data-etape]')
+        if (element) etapes.push({ element, y: y + r.height / 2 })
+      }
     }
-    const points = etapes.map((e) => centre(e.querySelector('.point')))
-    const bas = trouver('.haut').getBoundingClientRect().bottom - base.top
-    const [x1, y1] = points[0]
-    let d
 
-    if (window.innerWidth > MOBILE) {
-      const titre = trouver('.titre span').getBoundingClientRect()
-      const x0 = titre.right - base.left + 22
-      const y0 = titre.top + titre.height / 2 - base.top + 1
-      const droite = trouver('.accueil').getBoundingClientRect().right - base.left - 40
+    const [x1, y1] = points[0]
+    const bas = haut.getBoundingClientRect().bottom - base.top
+    let d
+    if (mobile) {
+      d = `M${x1} ${bas}L${x1} ${y1}`
+    } else {
+      const t = titre.getBoundingClientRect()
+      const x0 = t.right - base.left + 22
+      const y0 = t.top + t.height / 2 - base.top + 1
+      const droite = accueil.getBoundingClientRect().right - base.left - 40
       d = `M${x0} ${y0}C${x0 + (droite - x0) * 0.55} ${y0} ${droite} ${y0 - 46} ${droite} ${y0 + 100}`
       d += `C${droite} ${bas + 10} ${x1} ${bas - 150} ${x1} ${y1}`
-    } else {
-      d = `M${x1} ${bas}L${x1} ${y1}`
     }
-
-    const fin = trouver('.parcours').getBoundingClientRect().bottom - base.top
-    let a = points[0]
-    for (const b of [...points.slice(1), [points.at(-1)[0], fin]]) {
-      const k = (b[1] - a[1]) / 2
-      d += `C${a[0]} ${a[1] + k} ${b[0]} ${b[1] - k} ${b[0]} ${b[1]}`
-      a = b
-    }
+    points.slice(1).forEach(([x, y], i) => {
+      const [xa, ya] = points[i]
+      const k = (y - ya) / 2
+      d += `C${xa} ${ya + k} ${x} ${y - k} ${x} ${y}`
+    })
 
     fond.setAttribute('d', d)
     trait.setAttribute('d', d)
@@ -62,21 +81,20 @@ export function monterFil(svg, { calme }) {
       max = Math.max(max, trait.getPointAtLength((longueur * i) / PAS).y)
       return max
     })
-    reperes = points.map((p) => p[1])
     peindre()
   }
 
   const but = () => {
     const vue = window.scrollY + window.innerHeight
     if (vue >= document.documentElement.scrollHeight - 4) return 1
-    const y = window.scrollY + window.innerHeight * 0.66
+    const y = window.scrollY + window.innerHeight * 0.68
     const i = hauteurs.findIndex((h) => h >= y)
     return i < 0 ? 1 : i / PAS
   }
 
   const animer = () => {
     const ecart = but() - avance
-    avance += Math.abs(ecart) < 0.0008 ? ecart : ecart * 0.075
+    avance += Math.abs(ecart) < 0.0004 ? ecart : ecart * 0.075
     peindre()
     image = avance === but() ? 0 : requestAnimationFrame(animer)
   }
@@ -98,7 +116,7 @@ export function monterFil(svg, { calme }) {
   })
   taille.observe(page)
   // Le titre change de largeur quand Montserrat arrive : le départ du fil doit suivre
-  taille.observe(trouver('.titre span'))
+  taille.observe(titre)
   window.addEventListener('scroll', suivre, { passive: true })
 
   return () => {

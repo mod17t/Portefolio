@@ -1,0 +1,37 @@
+import { portfolio } from '../data/portfolio'
+
+// Icônes au trait, sur une grille de 40
+const ICONES = {
+  cube: <path d="M20 5 33 12.5v15L20 35 7 27.5v-15ZM7 12.5 20 20l13-7.5M20 20v15" />,
+  boucle: <path d="M33 17A14 14 0 0 0 8.5 12M7 23a14 14 0 0 0 24.5 5M8 5v7.5h7.5M32 35v-7.5h-7.5" />,
+  etincelle: (
+    <path d="M17 7c1.6 9 4 11.400 13 13-9 1.600-11.400 4-13 13-1.600-9-4-11.400-13-13 9-1.600 11.400-4 13-13ZM31 4v8M27 8h8M31 29v6M28 32h6" />
+  ),
+  ballon: (
+    <>
+      <circle cx="20" cy="20" r="15" />
+      <path d="M5 20h30M20 5v30M9.400 9.400c5.800 5.800 5.800 15.400 0 21.200M30.600 9.400c-5.800 5.800-5.800 15.400 0 21.200" />
+    </>
+  ),
+  haltere: <path d="M14 20h12M14 10v20M26 10v20M9 13v14M31 13v14M5 17.500v5M35 17.500v5" />,
+}
+
+export default function Passions() {
+  return (
+    <section className="cadre passions" id="passions">
+      <div className="passage" data-fil="passage">
+        <h2>J’adore</h2>
+      </div>
+      <ul>
+        {portfolio.passions.map(({ icone, nom }) => (
+          <li key={icone} data-etape>
+            <span className="galet" data-fil="point" aria-hidden="true">
+              <svg viewBox="0 0 40 40">{ICONES[icone]}</svg>
+            </span>
+            <p>{nom}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -11,37 +11,44 @@ export default function Competences() {
 
   return (
     <section className="cadre competences" id="competences">
-      <h2 data-apparait>Mes compétences</h2>
-      <div className="filtres" data-apparait role="group" aria-label="Voir où je les ai mises en pratique">
-        <span aria-hidden="true">Je les ai mises en pratique</span>
-        {filtres.map(({ id, nom }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={filtre === id}
-            onClick={() => setFiltre((f) => (f === id ? null : id))}
-          >
-            {nom}
-          </button>
-        ))}
+      <div className="passage" data-fil="passage">
+        <h2>Mes compétences</h2>
+        <div className="filtres" role="group" aria-label="Voir où je les ai mises en pratique">
+          <span aria-hidden="true">Je les ai mises en pratique</span>
+          {filtres.map(({ id, nom }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={filtre === id}
+              onClick={() => setFiltre((f) => (f === id ? null : id))}
+            >
+              {nom}
+            </button>
+          ))}
+        </div>
       </div>
       {/* La mise en couleur ne se voit pas avec un lecteur d'écran : on énonce la sélection */}
       <p className="invisible" role="status">
         {filtre && retenues.map((c) => c.nom).join(', ')}
       </p>
 
-      {competences.map(({ domaine, liste }) => (
-        <div className="domaine" data-apparait key={domaine}>
-          <h3>{domaine}</h3>
-          <ul>
-            {liste.map((c) => (
-              <li key={c.nom} className={etat(c)}>
-                {c.nom}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <ul className="rives">
+        {competences.map(({ domaine, liste }) => (
+          <li key={domaine} data-etape>
+            <span className="point" data-fil="point" aria-hidden="true" />
+            <div className="rive">
+              <h3>{domaine}</h3>
+              <ul className="outils">
+                {liste.map((c, i) => (
+                  <li key={c.nom} className={etat(c)} style={{ '--rang': i }}>
+                    {c.nom}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
