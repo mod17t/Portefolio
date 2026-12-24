@@ -41,7 +41,7 @@ export default function Contact() {
   return (
     <section className="bas" id="contact">
       <div className="cadre contact">
-        <div>
+        <div data-apparait>
           <h2>Me contacter</h2>
           <a className="email" href={`mailto:${portfolio.email}`}>
             {portfolio.email}
@@ -49,7 +49,7 @@ export default function Contact() {
           <Liens liens={portfolio.liens} />
         </div>
 
-        <form onSubmit={envoyer}>
+        <form onSubmit={envoyer} data-apparait style={{ '--rang': 1 }}>
           {champ('name', 'Nom', { type: 'text', autoComplete: 'name', maxLength: 60 })}
           {champ('email', 'E\u2060-\u2060mail', { type: 'email', autoComplete: 'email' })}
           <div className="champ">

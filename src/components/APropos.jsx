@@ -20,10 +20,10 @@ export default function APropos() {
   return (
     <div className="cadre a-propos">
       <section>
-        <h2>Mes langues</h2>
+        <h2 data-apparait>Mes langues</h2>
         <ul style={{ '--colonnes': 2 }}>
-          {portfolio.langues.map(({ salut, code, nom, niveau }) => (
-            <li key={code}>
+          {portfolio.langues.map(({ salut, code, nom, niveau }, i) => (
+            <li key={code} data-apparait style={{ '--rang': i }}>
               <span className="signe" lang={code} aria-hidden="true">
                 {salut}
               </span>
@@ -35,10 +35,10 @@ export default function APropos() {
       </section>
 
       <section className="interets">
-        <h2>Mes centres d’intérêt</h2>
+        <h2 data-apparait>Mes centres d’intérêt</h2>
         <ul style={{ '--colonnes': 3 }}>
-          {portfolio.interets.map(({ icone, nom, detail }) => (
-            <li key={icone}>
+          {portfolio.interets.map(({ icone, nom, detail }, i) => (
+            <li key={icone} data-apparait style={{ '--rang': i }}>
               <span className="signe" aria-hidden="true">
                 <svg viewBox="0 0 40 40">{ICONES[icone]}</svg>
               </span>

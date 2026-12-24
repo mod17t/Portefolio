@@ -11,8 +11,8 @@ export default function Competences() {
 
   return (
     <section className="cadre competences" id="competences">
-      <h2>Mes compétences</h2>
-      <div className="filtres" role="group" aria-label="Voir où je les ai mises en pratique">
+      <h2 data-apparait>Mes compétences</h2>
+      <div className="filtres" data-apparait role="group" aria-label="Voir où je les ai mises en pratique">
         <span aria-hidden="true">Je les ai mises en pratique</span>
         {filtres.map(({ id, nom }) => (
           <button
@@ -31,7 +31,7 @@ export default function Competences() {
       </p>
 
       {competences.map(({ domaine, liste }) => (
-        <div className="domaine" key={domaine}>
+        <div className="domaine" data-apparait key={domaine}>
           <h3>{domaine}</h3>
           <ul>
             {liste.map((c) => (

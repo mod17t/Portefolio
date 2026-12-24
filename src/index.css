@@ -207,6 +207,19 @@ h1 span {
   transition: font-weight 0.5s var(--souple);
 }
 
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes montee {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
 @keyframes vague {
   0% {
     font-weight: 200;
@@ -782,6 +795,34 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   h1 span {
     animation: vague 1.4s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 60ms) backwards;
+  }
+
+  /* À l'arrivée. Le titre ne bouge pas : le fil mesure sa position pour partir de là. */
+  .titre {
+    animation: fondu 0.8s ease-out 0.25s backwards;
+  }
+
+  .intro {
+    animation: montee 0.8s var(--souple) 0.45s backwards;
+  }
+
+  .accueil .bouton {
+    animation: montee 0.8s var(--souple) 0.65s backwards;
+  }
+
+  /* Au défilement. Pas de data-apparait sur .etape ni .point, que le fil mesure aussi. */
+  [data-apparait] {
+    transition:
+      opacity 0.7s ease-out,
+      translate 0.7s var(--souple);
+    transition-delay: calc(var(--rang, 0) * 90ms);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-apparait]:not([data-vu]) {
+    opacity: 0;
+    translate: 0 16px;
   }
 }
 

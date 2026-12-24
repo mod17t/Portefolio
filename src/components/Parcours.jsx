@@ -9,11 +9,11 @@ function Etape({ etape }) {
 
   return (
     <li className={ouverte ? 'etape ouverte' : 'etape'}>
-      <p className="date">
+      <p className="date" data-apparait>
         <b>{annee}</b> <span>{precision}</span>
       </p>
       <span className="point" aria-hidden="true" />
-      <div className="corps">
+      <div className="corps" data-apparait>
         {detaillee ? (
           <h3>
             <button
@@ -55,7 +55,7 @@ function Etape({ etape }) {
 export default function Parcours() {
   return (
     <section className="cadre parcours" id="parcours">
-      <h2>Mon parcours</h2>
+      <h2 data-apparait>Mon parcours</h2>
       <ol>
         {portfolio.parcours.map((e) => (
           <Etape key={e.id} etape={e} />
