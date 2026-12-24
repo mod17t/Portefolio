@@ -227,9 +227,9 @@ export const portfolio = {
     },
     {
       icone: 'haltere',
-      nom: 'aller à la salle',
+      nom: 'aller à la salle de sport',
       texte:
-        "C'est mon moment pour me vider la tête après une journée devant l'écran. J'y retrouve ce que j'aime dans le code : de la régularité, de la patience et des progrès qui finissent par se voir.",
+        "J'y vais pour rester en bonne santé, améliorer ma concentration et garder un bon physique. J'y retrouve aussi ce que j'aime dans le code : de la régularité, de la patience et des progrès qui finissent par se voir.",
     },
   ],
 }
