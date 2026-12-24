@@ -86,6 +86,7 @@ h2 {
 
 .page {
   position: relative;
+  overflow-x: clip;
 }
 
 .cadre {
@@ -667,6 +668,10 @@ h1 span {
 
 /* J'adore */
 
+.embouchure {
+  display: none;
+}
+
 .passions {
   padding: 72px 0 96px;
 }
@@ -831,17 +836,44 @@ footer {
   font-size: 13.5px;
 }
 
+/* Mobile : une seule colonne de texte à 44px, le fil et ses points à sa gauche */
 @media (max-width: 800px) {
+  /* 16px au moins : en dessous, iOS zoome sur la page quand on touche un champ */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
   .entete {
-    padding: 22px 0;
+    padding: 14px 0 0;
   }
 
   .entete nav {
-    gap: 4px 20px;
+    gap: 0 20px;
+  }
+
+  .marque {
+    padding-top: 8px;
+  }
+
+  .entete nav a {
+    padding: 9px 0;
+  }
+
+  .accueil {
+    padding: 48px 0 56px;
+  }
+
+  .intro {
+    max-width: 35em;
+  }
+
+  .parcours {
+    padding: 56px 0 0;
   }
 
   .parcours h2 {
-    margin-left: 44px;
+    margin: 0 0 4px 44px;
   }
 
   .etape {
@@ -859,13 +891,35 @@ footer {
     margin-right: 5px;
   }
 
+  .corps {
+    padding: 4px 0 24px;
+  }
+
+  .resume {
+    margin-top: 4px;
+  }
+
+  .virage {
+    display: none;
+  }
+
+  /* Garde le fil dans sa marge jusqu'en bas du texte, avant de filer vers le contact */
+  .passions {
+    position: relative;
+  }
+
+  .embouchure {
+    position: absolute;
+    display: block;
+    bottom: 28px;
+    left: 8px;
+  }
+
   .etape .point {
     top: 29px;
   }
 
-  /* Sur mobile le fil descend à gauche, avec une ondulation plus fine */
   .etape .point,
-  .virage,
   .rives .point {
     left: 1px;
   }
@@ -873,10 +927,6 @@ footer {
   .etape:nth-child(even) .point,
   .rives > li:nth-child(even) .point {
     left: 11px;
-  }
-
-  .corps {
-    padding: 4px 0 22px;
   }
 
   .passage {
@@ -891,29 +941,41 @@ footer {
   }
 
   .passions .passage h2 {
-    font-size: 34px;
+    font-size: 32px;
   }
 
-  .competences {
+  .competences,
+  .langues,
+  .passions {
     padding-top: 48px;
   }
 
   .filtres {
     justify-content: flex-start;
-    padding: 6px 0 0;
+    padding: 8px 0 0;
   }
 
   .filtres > span {
     width: 100%;
   }
 
+  .filtres button {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .langues .rives,
+  .passions ul {
+    padding-top: 10px;
+  }
+
   .competences .rives {
-    padding-top: 20px;
+    padding-top: 22px;
   }
 
   .rives > li {
     grid-template-columns: minmax(0, 1fr);
-    padding: 18px 0 18px 44px;
+    padding: 16px 0 16px 44px;
   }
 
   .rive,
@@ -926,30 +988,37 @@ footer {
   .rives > li:nth-child(even) .outils {
     justify-content: flex-start;
     gap: 8px;
+    margin-top: 10px;
   }
 
   .outils li {
-    padding: 6px 14px;
-    font-size: 15.5px;
+    padding: 6px 13px;
+    font-size: 14.5px;
   }
 
-  .rive h3 {
+  .rive h3,
+  .passion h3 {
     font-size: 18px;
+    line-height: 1.4;
   }
 
   .rives .point {
+    top: 22px;
+  }
+
+  .langues .rives .point {
     top: 25px;
   }
 
   .passions {
-    padding-bottom: 64px;
+    padding-bottom: 48px;
   }
 
   .passions li,
   .passions li:nth-child(even) {
-    justify-content: flex-start;
-    min-height: 116px;
-    padding: 18px 0 18px 106px;
+    display: block;
+    min-height: 0;
+    padding: 16px 0 16px 44px;
     text-align: left;
   }
 
@@ -957,34 +1026,75 @@ footer {
     justify-content: flex-start;
   }
 
-  .passion h3 {
-    font-size: 19px;
+  .passion p {
+    margin-top: 6px;
   }
 
-  .galet {
-    top: calc(50% - 28px);
-    left: 34px;
-    width: 56px;
-    height: 56px;
+  .passion .liens {
+    margin-top: 14px;
+  }
+
+  /* À hauteur du titre, comme les points des autres sections */
+  .galet,
+  .passions li:nth-child(even) .galet {
+    top: 11px;
+    left: -10px;
+    width: 36px;
+    height: 36px;
   }
 
   .passions li:nth-child(even) .galet {
-    left: 6px;
+    left: -4px;
+  }
+
+  [data-atteinte] > .galet {
+    box-shadow: 0 0 0 4px rgb(180 85 58 / 16%);
   }
 
   .galet svg {
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .bas {
+    padding: 64px 0 32px;
   }
 
   .contact {
     grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  footer {
+    margin-top: 40px;
+  }
+
+  /* Zone tactile plus grande que le texte, sans l'écarter */
+  .liens {
+    gap: 14px 24px;
+  }
+
+  .liens a,
+  .email {
+    position: relative;
+  }
+
+  .liens a::after,
+  .email::after,
+  .corps h3 button::after {
+    content: '';
+    position: absolute;
+    inset: -7px -6px;
+  }
+
+  .corps h3 button {
+    position: relative;
   }
 }
 
 @media (max-width: 480px) {
   .entete nav {
-    gap: 4px 16px;
+    gap: 0 16px;
     font-size: 13.5px;
   }
 }
@@ -1052,6 +1162,15 @@ footer {
   .rives > li:nth-child(even),
   .passions li:nth-child(odd) {
     --depuis: -24px;
+  }
+
+  /* Sur mobile, vers le haut : un décalage de côté élargirait la page */
+  @media (max-width: 800px) {
+    .rives > li:not([data-passee]) .rive,
+    .rives > li:not([data-passee]) .outils li,
+    .passions li:not([data-passee]) .passion {
+      translate: 0 14px;
+    }
   }
 }
 

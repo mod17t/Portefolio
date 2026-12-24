@@ -44,6 +44,7 @@ export default function Passions() {
           </li>
         ))}
       </ul>
+      <span className="embouchure" data-fil="point" />
     </section>
   )
 }

@@ -41,11 +41,13 @@ export function monterFil(svg, { calme }) {
     const points = []
     etapes = []
     for (const jalon of jalons) {
+      if (!jalon.getClientRects().length) continue // masqué sur mobile
       const r = jalon.getBoundingClientRect()
       const y = r.top - base.top
       if (jalon.dataset.fil === 'passage') {
         const x = r.left - base.left + (mobile ? RAIL : r.width / 2)
-        points.push([x, y], [x, y + r.height])
+        if (mobile) points.push([x, y + r.height / 2])
+        else points.push([x, y], [x, y + r.height])
       } else {
         points.push([r.left - base.left + r.width / 2, y + r.height / 2])
         const element = jalon.closest('[data-etape]')
@@ -57,7 +59,11 @@ export function monterFil(svg, { calme }) {
     const bas = haut.getBoundingClientRect().bottom - base.top
     let d
     if (mobile) {
-      d = `M${x1} ${bas}L${x1} ${y1}`
+      // Le fil naît sous le bouton d'accueil (large de 106px, à 56px du bas)
+      const xb = accueil.getBoundingClientRect().left - base.left + 53
+      const yb = bas - 38
+      const k = (y1 - yb) / 2
+      d = `M${xb} ${yb}C${xb} ${yb + k} ${x1} ${y1 - k} ${x1} ${y1}`
     } else {
       const t = titre.getBoundingClientRect()
       const x0 = t.right - base.left + 22
