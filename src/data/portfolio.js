@@ -219,7 +219,8 @@ export const portfolio = {
       icone: 'etincelle',
       nom: "explorer avec l'IA",
       texte:
-        "Je teste de nouveaux outils et je regarde jusqu'où ils peuvent aller. Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens. C'est un domaine qui change vite, et c'est ce qui me donne envie d'y revenir.",
+        "Je teste de nouveaux outils et je regarde jusqu'où ils peuvent aller. Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens. C'est un domaine qui change vite, et c'est ce qui me donne envie d'y revenir. Je m'en sers aussi pour construire de nombreux outils et petites applis qui facilitent mon quotidien, par exemple pour suivre mon entraînement à la salle ou pour mes études. Vous pouvez en voir une partie sur mon GitHub.",
+      liens: [{ nom: 'Voir mon GitHub', url: 'https://github.com/mod17t' }],
     },
     {
       icone: 'ballon',
