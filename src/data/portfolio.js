@@ -197,7 +197,7 @@ export const portfolio = {
       icone: 'code',
       nom: 'relever des challenges de code',
       texte:
-        "Je m’entraîne sur LeetCode, Codewars et Level Up, une plateforme que j’ai développée avec Claude et qui corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL. J’aime chercher une solution, la faire fonctionner, puis la simplifier.",
+        "Je m’entraîne sur LeetCode, Codewars et Level Up, une plateforme que j’ai développée avec Claude. Elle me propose un parcours de formation personnalisé et corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL. J’aime chercher une solution, la faire fonctionner, puis la simplifier.",
       liens: [
         { nom: 'Voir Level Up sur GitHub', url: 'https://github.com/mod17t/level-up' },
         { nom: 'Mon profil Codewars', url: 'https://www.codewars.com/users/mod17t' },
