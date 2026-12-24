@@ -186,7 +186,7 @@ export const portfolio = {
       icone: 'code',
       nom: 'relever des challenges de code',
       texte:
-        "Sur LeetCode, sur Codewars et sur Level Up, la plateforme d'entraînement que j'ai développée avec Claude. Elle corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL.",
+        "Je m'entraîne sur LeetCode, sur Codewars et sur Level Up, une plateforme que j'ai développée avec Claude. Elle corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL. J'aime chercher une solution, la faire marcher, puis la rendre plus simple.",
       liens: [
         { nom: 'Voir Level Up sur GitHub', url: 'https://github.com/mod17t/level-up' },
         { nom: 'Mon profil Codewars', url: 'https://www.codewars.com/users/mod17t' },
@@ -195,27 +195,32 @@ export const portfolio = {
     {
       icone: 'cube',
       nom: 'construire des choses',
-      texte: "Partir d'une idée et arriver à un outil qui sert : le site d'une association, un logiciel de détection d'objets, ma propre plateforme d'entraînement.",
+      texte:
+        "Ce qui me plaît, c'est de partir d'une idée et d'arriver à un outil dont les gens se servent. J'ai mis en ligne le site d'une association, et je travaille maintenant sur DeteX, un logiciel de détection d'objets. À chaque projet, j'apprends quelque chose que je réutilise dans le suivant.",
     },
     {
       icone: 'boucle',
       nom: 'faire des automatisations',
-      texte: "Quand une tâche revient souvent, j'écris un skill ou je la planifie pour qu'elle se fasse sans moi.",
+      texte:
+        "Quand une tâche revient souvent, je cherche comment ne plus la faire à la main. J'écris un skill, je la confie à un agent ou je la planifie. Le temps gagné va aux problèmes qui demandent de réfléchir.",
     },
     {
       icone: 'etincelle',
       nom: "explorer avec l'IA",
-      texte: "Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens.",
+      texte:
+        "Je teste de nouveaux outils et je regarde jusqu'où ils peuvent aller. Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens. C'est un domaine qui change vite, et c'est ce qui me donne envie d'y revenir.",
     },
     {
       icone: 'ballon',
       nom: 'faire du basket',
-      texte: "Pour le jeu, pour l'équipe et pour lâcher l'écran.",
+      texte:
+        "J'aime le rythme du jeu et les décisions à prendre en une seconde. C'est aussi un sport d'équipe : on gagne en se parlant et en se faisant confiance.",
     },
     {
       icone: 'haltere',
       nom: 'aller à la salle',
-      texte: 'Pour progresser séance après séance, avec de la régularité.',
+      texte:
+        "C'est mon moment pour me vider la tête après une journée devant l'écran. J'y retrouve ce que j'aime dans le code : de la régularité, de la patience et des progrès qui finissent par se voir.",
     },
   ],
 }

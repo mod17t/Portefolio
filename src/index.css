@@ -928,7 +928,7 @@ footer {
   .passions li:nth-child(even) {
     justify-content: flex-start;
     min-height: 116px;
-    padding: 18px 0 18px 128px;
+    padding: 18px 0 18px 106px;
     text-align: left;
   }
 
@@ -938,7 +938,7 @@ footer {
 
   .galet {
     top: calc(50% - 28px);
-    left: 56px;
+    left: 34px;
     width: 56px;
     height: 56px;
   }
