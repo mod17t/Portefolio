@@ -175,7 +175,12 @@ export const portfolio = {
 
   langues: [
     { salut: 'Bonjour', code: 'fr', nom: 'Français', niveau: 'Ma langue maternelle' },
-    { salut: 'Hello', code: 'en', nom: 'Anglais', niveau: 'Niveau C2, le plus élevé du cadre européen' },
+    {
+      salut: 'Hello',
+      code: 'en',
+      nom: 'Anglais',
+      niveau: "C'est ma seconde langue : je l'utilise au travail et pour discuter avec mes amis du monde entier.",
+    },
   ],
 
   // Se lit à la suite de « J'adore »
