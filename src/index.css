@@ -216,7 +216,11 @@ h1 {
   letter-spacing: -0.025em;
 }
 
-h1 span {
+.mot {
+  white-space: nowrap;
+}
+
+.lettre {
   display: inline-block;
   transition: font-weight 0.5s var(--souple);
 }
@@ -1124,8 +1128,8 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  h1 span {
-    animation: vague 1.4s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 60ms) backwards;
+  .lettre {
+    animation: vague 1.4s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 40ms) backwards;
   }
 
   /* Une fois le nom écrit, avec un léger rebond */

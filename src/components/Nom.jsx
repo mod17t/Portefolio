@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { portfolio } from '../data/portfolio'
 import { mouvementReduit } from '../lib/mouvement'
 
@@ -11,26 +11,34 @@ export default function Nom() {
 
   const approcher = (e) => {
     if (e.pointerType !== 'mouse' || mouvementReduit()) return
-    for (const lettre of titre.current.children) {
+    for (const lettre of titre.current.querySelectorAll('.lettre')) {
       const r = lettre.getBoundingClientRect()
       const distance = Math.abs(e.clientX - r.left - r.width / 2)
       lettre.style.fontWeight = Math.round(GRAISSE + 250 * Math.max(0, 1 - distance / PORTEE))
     }
   }
   const quitter = () => {
-    for (const lettre of titre.current.children) lettre.style.fontWeight = ''
+    for (const lettre of titre.current.querySelectorAll('.lettre')) lettre.style.fontWeight = ''
   }
+
+  let rang = 0
+  const mots = portfolio.nom.split(' ')
 
   return (
     <h1 ref={titre} aria-label={portfolio.nom} onPointerMove={approcher} onPointerLeave={quitter}>
-      {[...portfolio.nom].map((lettre, i) => (
-        <span key={i} aria-hidden="true" style={{ '--i': i }}>
-          {lettre === ' ' ? '\u00a0' : lettre}
-        </span>
+      {/* Un groupe par mot : la ligne ne se coupe qu'entre deux mots */}
+      {mots.map((mot, m) => (
+        <Fragment key={mot}>
+          <span className="mot" aria-hidden="true">
+            {[...mot].map((lettre, i) => (
+              <span key={i} className="lettre" style={{ '--i': rang++ }}>
+                {lettre}
+              </span>
+            ))}
+            {m === mots.length - 1 && <span className="emoji">😄</span>}
+          </span>{' '}
+        </Fragment>
       ))}
-      <span className="emoji" aria-hidden="true">
-        😄
-      </span>
     </h1>
   )
 }

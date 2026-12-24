@@ -1,4 +1,4 @@
-# Portfolio de Modibo Toure
+# Portfolio de Modibo Abdoul Kader Toure
 
 Site en ligne : https://modibo-toure.vercel.app
 

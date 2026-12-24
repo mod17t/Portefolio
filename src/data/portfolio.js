@@ -3,7 +3,7 @@ import imageAesmaly from '../assets/aesmaly.webp'
 // Tout le contenu du site est ici.
 // \u2060 empêche une coupure de ligne au milieu de « back-end ».
 export const portfolio = {
-  nom: 'Modibo Toure',
+  nom: 'Modibo Abdoul Kader Toure',
   titre: 'Je suis développeur à Lyon',
   intro:
     "En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et l'application mobile React Native. Je prépare en parallèle un Bachelor Concepteur Développeur d'Applications Numériques à l'IPI Lyon. Ce qui me passionne : le développement d'applications, le DevOps et le Cloud.",
