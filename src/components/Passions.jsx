@@ -41,7 +41,9 @@ export default function Passions() {
             </span>
             <div className="passion">
               <h3>{nom}</h3>
-              <p>{texte}</p>
+              {texte.split('\n').map((paragraphe) => (
+                <p key={paragraphe}>{paragraphe}</p>
+              ))}
               {liens && <Liens liens={liens} />}
             </div>
           </li>
