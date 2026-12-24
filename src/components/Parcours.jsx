@@ -55,7 +55,7 @@ function Etape({ etape }) {
 export default function Parcours() {
   return (
     <section className="cadre parcours" id="parcours">
-      <h2>Parcours</h2>
+      <h2>Mon parcours</h2>
       <ol>
         {portfolio.parcours.map((e) => (
           <Etape key={e.id} etape={e} />

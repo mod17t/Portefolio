@@ -457,44 +457,163 @@ h1 span {
 /* Compétences */
 
 .competences {
-  padding: 64px 0 96px;
+  padding: 64px 0 40px;
 }
 
-.competences h2 {
-  margin-bottom: 30px;
+/* Même alignement que le parcours : intitulés à gauche, contenu à 258px */
+.competences h2,
+.filtres {
+  margin-left: 258px;
 }
 
-.groupes {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.groupes h3 {
-  margin-bottom: 10px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--terre);
-  color: var(--ardoise);
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 26px;
+  color: var(--gris);
   font-size: 14.5px;
+}
+
+.filtres > span {
+  margin-right: 6px;
+}
+
+.filtres button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #c9ced3;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ardoise);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.filtres button:hover {
+  border-color: var(--ardoise);
+}
+
+.filtres [aria-pressed='true'] {
+  border-color: var(--ardoise);
+  background: var(--ardoise);
+  color: #fff;
+}
+
+.domaine {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: baseline;
+}
+
+.domaine h3 {
+  color: var(--ardoise);
+  font-size: 15.5px;
   font-weight: 600;
 }
 
-.groupes li {
-  line-height: 1.95;
+.domaine ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--filet);
 }
 
-.competences dl {
+.domaine:last-of-type ul {
+  border-bottom: 0;
+}
+
+.domaine li {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--terre-pale);
+  font-weight: 500;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+
+.domaine .active {
+  background: var(--terre);
+  color: #fff;
+}
+
+.domaine .discrete {
+  background: transparent;
+  color: var(--gris);
+}
+
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Langues et centres d'intérêt */
+
+.a-propos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 32px;
-  margin-top: 48px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 56px 72px;
+  padding: 56px 0 104px;
 }
 
-.competences dt {
-  margin-bottom: 4px;
-  color: var(--ardoise);
-  font-size: 14.5px;
+.a-propos h2 {
+  margin-bottom: 26px;
+}
+
+.a-propos ul {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  gap: 24px;
+}
+
+.a-propos li {
+  padding-top: 18px;
+  border-top: 2px solid var(--terre);
+}
+
+.signe {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 14px;
+  color: var(--terre);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.signe svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a-propos h3 {
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
+}
+
+.a-propos li p {
+  color: var(--gris);
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 /* Contact */
@@ -606,14 +725,57 @@ footer {
     padding: 4px 0 22px;
   }
 
-  .groupes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+  .competences h2,
+  .filtres {
+    margin-left: 0;
+  }
+
+  .filtres > span {
+    width: 100%;
+  }
+
+  .domaine {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 16px;
+  }
+
+  .domaine ul {
+    gap: 8px;
+    padding: 10px 0 18px;
+  }
+
+  .domaine li {
+    padding: 6px 14px;
   }
 
   .contact,
-  .competences dl {
+  .a-propos {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .entete nav {
+    gap: 4px 16px;
+    font-size: 13.5px;
+  }
+
+  /* Les centres d'intérêt passent en lignes : signe à gauche, texte à droite */
+  .interets ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .interets li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .interets .signe {
+    margin: 0;
   }
 }
 

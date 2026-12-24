@@ -42,7 +42,7 @@ export default function Contact() {
     <section className="bas" id="contact">
       <div className="cadre contact">
         <div>
-          <h2>Contact</h2>
+          <h2>Me contacter</h2>
           <a className="email" href={`mailto:${portfolio.email}`}>
             {portfolio.email}
           </a>

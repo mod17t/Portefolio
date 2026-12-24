@@ -7,9 +7,9 @@ export default function Accueil() {
       <header className="cadre entete">
         <span className="marque">{portfolio.nom}</span>
         <nav aria-label="Sections">
-          <a href="#parcours">Parcours</a>
-          <a href="#competences">Compétences</a>
-          <a href="#contact">Contact</a>
+          <a href="#parcours">Mon parcours</a>
+          <a href="#competences">Mes compétences</a>
+          <a href="#contact">Me contacter</a>
         </nav>
       </header>
       <div className="cadre accueil">

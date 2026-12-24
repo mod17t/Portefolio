@@ -4,7 +4,7 @@ import imageAesmaly from '../assets/aesmaly.webp'
 // \u2060 empêche une coupure de ligne au milieu de « back-end ».
 export const portfolio = {
   nom: 'Modibo Toure',
-  titre: 'Développeur à Lyon',
+  titre: 'Je suis développeur à Lyon',
   intro:
     "En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et l'application mobile React Native. Je prépare en parallèle un Bachelor Concepteur Développeur d'Applications Numériques à l'IPI Lyon. Ce qui me passionne : le développement d'applications, le DevOps et le Cloud.",
 
@@ -108,27 +108,73 @@ export const portfolio = {
     },
   ],
 
+  // `ou` : les étapes du parcours (id) où la compétence a servi. Il alimente les filtres.
   competences: [
-    { contexte: 'Chez GAC Software', liste: ['PHP', 'Zend Framework', 'Symfony', 'React Native', 'MySQL'] },
     {
-      contexte: "Pour l'AESMALY",
-      liste: ['React', 'JavaScript', 'Tailwind CSS', 'Docker', 'Nginx', 'Dokploy'],
+      domaine: 'Back\u2060-\u2060end',
+      liste: [
+        { nom: 'PHP', ou: ['gac'] },
+        { nom: 'Zend Framework', ou: ['gac'] },
+        { nom: 'Symfony', ou: ['gac'] },
+        { nom: 'Laravel' },
+        { nom: 'Java' },
+        { nom: 'Python', ou: ['detex'] },
+      ],
     },
     {
-      contexte: 'Formation et projets',
-      liste: ['Java', 'Python', 'TypeScript', 'Laravel', 'PostgreSQL', 'YOLO', 'UML', 'Azure', 'Git'],
+      domaine: 'Front\u2060-\u2060end et mobile',
+      liste: [
+        { nom: 'JavaScript', ou: ['gac', 'aesmaly'] },
+        { nom: 'TypeScript' },
+        { nom: 'React', ou: ['aesmaly', 'detex'] },
+        { nom: 'React Native', ou: ['gac'] },
+        { nom: 'Tailwind CSS', ou: ['aesmaly'] },
+      ],
     },
     {
-      contexte: "Avec l'IA",
-      liste: ['Harness (Claude, Antigravity)', "Configuration d'agents", 'Automatisation'],
+      domaine: 'Bases de données',
+      liste: [
+        { nom: 'MySQL', ou: ['gac'] },
+        { nom: 'PostgreSQL', ou: ['detex'] },
+      ],
+    },
+    {
+      domaine: 'DevOps et cloud',
+      liste: [
+        { nom: 'Docker', ou: ['aesmaly'] },
+        { nom: 'Nginx', ou: ['aesmaly'] },
+        { nom: 'Dokploy', ou: ['aesmaly'] },
+        { nom: 'Microsoft Azure' },
+      ],
+    },
+    {
+      domaine: 'Intelligence artificielle',
+      liste: [
+        { nom: 'Harness (Claude, Antigravity)' },
+        { nom: "Configuration d'agents" },
+        { nom: 'Automatisation' },
+        { nom: 'YOLO', ou: ['detex'] },
+      ],
+    },
+    {
+      domaine: 'Conception et méthode',
+      liste: [{ nom: 'UML', ou: ['detex'] }, { nom: 'Git' }, { nom: 'Méthodes Agile' }],
     },
   ],
+  filtres: [
+    { id: 'gac', nom: 'Chez GAC Software' },
+    { id: 'aesmaly', nom: "À l'AESMALY" },
+    { id: 'detex', nom: 'Dans DeteX' },
+  ],
 
-  complements: [
-    { titre: 'Langues', texte: 'Français, langue maternelle. Anglais, niveau C2.' },
-    {
-      titre: "Centres d'intérêt",
-      texte: 'Basketball, course à pied, et des challenges de code sur LeetCode et Codewars.',
-    },
+  langues: [
+    { salut: 'Bonjour', code: 'fr', nom: 'Français', niveau: 'Ma langue maternelle' },
+    { salut: 'Hello', code: 'en', nom: 'Anglais', niveau: 'Niveau C2, le plus élevé du cadre européen' },
+  ],
+
+  interets: [
+    { icone: 'ballon', nom: 'Le basketball' },
+    { icone: 'chrono', nom: 'La course à pied' },
+    { icone: 'code', nom: 'Les challenges de code', detail: 'Sur LeetCode et Codewars' },
   ],
 }
