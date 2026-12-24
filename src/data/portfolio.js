@@ -42,13 +42,22 @@ export const portfolio = {
       ],
     },
     {
+      id: 'transition',
+      annee: '2024',
+      precision: 'De Bamako à Lyon',
+      titre: 'La transition',
+      resume: 'Mon arrivée en France pour mes études',
+      texte:
+        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience. Je me fais des amis venus de partout et j’apprends auprès de plein de personnes différentes, avec des histoires et des objectifs différents. J’apprends à être autonome, je m’améliore de jour en jour et je grandis.",
+    },
+    {
       id: 'bachelor',
       annee: '2024',
       precision: 'Lyon',
       titre: "Bachelor Concepteur Développeur d’Applications Numériques",
       resume: "À l’IPI Lyon, depuis octobre 2024",
       texte:
-        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience. Je me fais des amis venus de partout et j’apprends auprès de plein de personnes différentes, avec des histoires et des objectifs différents. J’apprends à être autonome, je m’améliore de jour en jour et je grandis.\nJe me forme au développement full stack et au DevOps, avec une immersion progressive en entreprise.",
+        "Je me forme au développement full stack et au DevOps, avec une immersion progressive en entreprise.",
       points: [
         'Développement front\u2060-\u2060end et back\u2060-\u2060end',
         "Conception d’applications sécurisées et programmation orientée objet",
