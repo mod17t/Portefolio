@@ -210,6 +210,12 @@ export const portfolio = {
         "Ce qui me plaît, c'est de partir d'une idée et d'arriver à un outil dont les gens se servent. J'ai mis en ligne le site d'une association, et je travaille maintenant sur DeteX, un logiciel de détection d'objets. À chaque projet, j'apprends quelque chose que je réutilise dans le suivant.",
     },
     {
+      icone: 'nuage',
+      nom: 'la sécurité, le DevOps et le cloud',
+      texte:
+        "J'aime mettre une application en ligne, automatiser son déploiement et comprendre comment la protéger. J'ai déployé le site de l'AESMALY sur un VPS avec Docker et Nginx, et une application Python sur Microsoft Azure avec GitHub Actions. Côté sécurité, je m'entraîne au pentest sur Root⁠-⁠Me, par exemple sur les injections SQL.",
+    },
+    {
       icone: 'boucle',
       nom: 'faire des automatisations',
       texte:
