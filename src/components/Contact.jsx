@@ -65,10 +65,10 @@ export default function Contact() {
             {etat === 'envoi' ? 'Envoi en cours…' : 'Envoyer le message'}
           </button>
           <p className="retour" role="status">
-            {etat === 'envoye' && 'Message envoyé. Je vous réponds par e-mail.'}
+            {etat === 'envoye' && 'Message envoyé, merci\u00a0! Je vous répondrai par e-mail.'}
             {etat === 'erreur' && (
               <>
-                Le message n’est pas parti. Réessayez, ou écrivez directement à{' '}
+                Le message n’est pas parti. Réessayez, ou écrivez-moi directement à{' '}
                 <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>.
               </>
             )}
