@@ -26,6 +26,7 @@ export const portfolio = {
 
   // Les étapes du fil, de la plus ancienne à la plus récente.
   // Avec `texte` ou `points`, l'étape est dépliée au chargement et se replie au clic.
+  // Dans `texte`, \n sépare deux paragraphes.
   parcours: [
     {
       id: 'licence',
@@ -46,7 +47,7 @@ export const portfolio = {
       titre: "Bachelor Concepteur Développeur d’Applications Numériques",
       resume: "À l’IPI Lyon, depuis octobre 2024",
       texte:
-        'Je me forme au développement full stack et au DevOps, avec une immersion progressive en entreprise.',
+        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience. Je me fais des amis venus de partout et j’apprends auprès de plein de personnes différentes, avec des histoires et des objectifs différents. J’apprends à être autonome, je m’améliore de jour en jour et je grandis.\nJe me forme au développement full stack et au DevOps, avec une immersion progressive en entreprise.",
       points: [
         'Développement front\u2060-\u2060end et back\u2060-\u2060end',
         "Conception d’applications sécurisées et programmation orientée objet",
@@ -61,7 +62,7 @@ export const portfolio = {
       titre: 'AESMALY',
       resume: 'Développeur web en stage à Lyon',
       texte:
-        "J’ai conçu, développé et déployé le site de l’Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les demandes de contact.",
+        "J’ai conçu, développé et déployé le site de l’Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les demandes de contact.\nJ’étais fier de le voir en ligne, et content d’être utile aux étudiants et aux jeunes Maliens de Lyon. Quand j’ai vu de vraies personnes s’en servir, ça a été un déclic\u00a0: j’ai eu envie de continuer dans ce métier.",
       points: [
         "J’ai développé l’interface avec React et Tailwind CSS",
         "J’ai conteneurisé le site avec Docker et Nginx",
@@ -233,6 +234,12 @@ export const portfolio = {
       nom: 'faire du basket',
       texte:
         "J’y joue depuis que je suis très jeune. Ça m’aide à améliorer ma concentration, et ça me détend.",
+    },
+    {
+      icone: 'chaussure',
+      nom: 'courir',
+      texte:
+        "Ça me vide la tête. Je cours aussi pour l’endurance\u00a0: pour ma santé et pour mon souffle.",
     },
     {
       icone: 'haltere',

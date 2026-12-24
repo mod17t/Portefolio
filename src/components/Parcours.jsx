@@ -33,7 +33,9 @@ function Etape({ etape }) {
         {detaillee && (
           <div className="detail" id={`detail-${id}`}>
             <div>
-              {texte && <p>{texte}</p>}
+              {texte?.split('\n').map((paragraphe) => (
+                <p key={paragraphe}>{paragraphe}</p>
+              ))}
               {points && (
                 <ul>
                   {points.map((p) => (
