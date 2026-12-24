@@ -58,11 +58,32 @@ a {
   text-decoration-color: var(--terre);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
-  transition: color 0.25s;
+  transition:
+    color 0.25s,
+    background-size 0.45s var(--souple);
+
+  /* Au survol, un trait se tire sous le lien, comme le fil : il entre à gauche et sort à droite.
+     Sa hauteur part du milieu du texte, pour tomber sur le soulignement dans tous les cas. */
+  padding-bottom: 3px;
+  background-image: linear-gradient(var(--terre), var(--terre));
+  background-origin: content-box;
+  background-position: 100% calc(50% + 0.61em + 1px);
+  background-repeat: no-repeat;
+  background-size: 0 2px;
 }
 
-a:not(.bouton):hover {
+a:not(.bouton):focus-visible {
   color: var(--terre);
+  background-position-x: 0;
+  background-size: 100% 2px;
+}
+
+@media (hover: hover) {
+  a:not(.bouton):hover {
+    color: var(--terre);
+    background-position-x: 0;
+    background-size: 100% 2px;
+  }
 }
 
 button,
@@ -720,6 +741,15 @@ h1 {
   margin-top: -44px;
 }
 
+/* En remontant, une étape recouvre les liens de la précédente : seul son texte reçoit la souris */
+.passions li {
+  pointer-events: none;
+}
+
+.passion {
+  pointer-events: auto;
+}
+
 .passions li:nth-child(even) {
   justify-content: flex-end;
   padding: 24px calc(50% + var(--ecart) + 60px) 24px 0;
@@ -741,7 +771,7 @@ h1 {
   text-wrap: pretty;
 }
 
-.passion .liens a {
+.passion .liens {
   color: var(--encre);
 }
 
