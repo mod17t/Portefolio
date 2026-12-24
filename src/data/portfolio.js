@@ -23,7 +23,7 @@ export const portfolio = {
   ],
 
   // Les étapes du fil, de la plus ancienne à la plus récente.
-  // Avec `texte` ou `points`, l'étape s'ouvre au clic. `ouverte` : dépliée au chargement.
+  // Avec `texte` ou `points`, l'étape est dépliée au chargement et se replie au clic.
   parcours: [
     {
       id: 'licence',
@@ -58,7 +58,6 @@ export const portfolio = {
       precision: 'Avril à juin',
       titre: 'AESMALY',
       resume: 'Développeur web, stage à Lyon',
-      ouverte: true,
       texte:
         "J'ai conçu, développé et déployé le site de l'Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les prises de contact.",
       points: [
@@ -79,7 +78,6 @@ export const portfolio = {
       precision: 'Depuis août',
       titre: 'GAC Software',
       resume: 'Développeur en alternance à Lyon',
-      ouverte: true,
       texte:
         "Chez cet éditeur de plus de 150 salariés, je participe à la conception technique, au développement et à la maintenance d'un logiciel SaaS de gestion de flotte automobile. Je travaille sur le back\u2060-\u2060end et sur l'application mobile.",
       points: [
@@ -95,7 +93,6 @@ export const portfolio = {
       precision: 'Depuis octobre',
       titre: 'DeteX',
       resume: "Logiciel de détection d'objets par caméra, projet académique en cours",
-      ouverte: true,
       texte:
         "Un logiciel de vidéosurveillance intelligente : il analyse les flux de caméras, détecte les objets choisis par le gestionnaire et l'alerte par e\u2060-\u2060mail.",
       points: [

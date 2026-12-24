@@ -3,7 +3,7 @@ import { portfolio } from '../data/portfolio'
 import Liens from './Liens'
 
 function Etape({ etape }) {
-  const [ouverte, setOuverte] = useState(Boolean(etape.ouverte))
+  const [ouverte, setOuverte] = useState(true)
   const { id, annee, precision, titre, resume, texte, points, technos, liens, image } = etape
   const detaillee = Boolean(texte || points)
 
