@@ -223,7 +223,7 @@ export const portfolio = {
       icone: 'ballon',
       nom: 'faire du basket',
       texte:
-        "J'aime le rythme du jeu et les décisions à prendre en une seconde. C'est aussi un sport d'équipe : on gagne en se parlant et en se faisant confiance.",
+        "J'aime en faire, et j'en fais depuis que je suis très jeune. Ça m'aide aussi à améliorer ma concentration.",
     },
     {
       icone: 'haltere',
