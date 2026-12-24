@@ -124,8 +124,21 @@ h2 {
   transition: background 0.25s;
 }
 
-.bouton:hover {
+.bouton:not(.contour):hover {
   background: #334454;
+}
+
+.contour {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ardoise);
+  color: var(--ardoise);
+}
+
+@media (hover: hover) {
+  .contour:hover {
+    background: var(--ardoise);
+    color: #fff;
+  }
 }
 
 .bouton:disabled {
@@ -266,7 +279,10 @@ h1 span {
   max-width: 35em;
 }
 
-.accueil .bouton {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 30px;
 }
 
@@ -864,6 +880,14 @@ footer {
     padding: 48px 0 56px;
   }
 
+  .actions {
+    gap: 8px;
+  }
+
+  .contour {
+    padding: 0 18px;
+  }
+
   .intro {
     max-width: 35em;
   }
@@ -1118,7 +1142,7 @@ footer {
     animation: montee 0.8s var(--souple) 0.45s backwards;
   }
 
-  .accueil .bouton {
+  .actions {
     animation: montee 0.8s var(--souple) 0.65s backwards;
   }
 

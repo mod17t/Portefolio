@@ -18,9 +18,14 @@ export default function Accueil() {
           <span>{portfolio.titre}</span>
         </p>
         <p className="intro">{portfolio.intro}</p>
-        <a className="bouton" href="#contact">
-          M’écrire
-        </a>
+        <p className="actions">
+          <a className="bouton" href="#contact">
+            M’écrire
+          </a>
+          <a className="bouton contour" href={portfolio.cv} download>
+            Télécharger mon CV
+          </a>
+        </p>
       </div>
     </div>
   )

@@ -17,6 +17,8 @@ export const portfolio = {
     publicKey: 'A9LaqPE2GQbRW5nE6',
   },
 
+  cv: '/CV-Modibo-Toure.pdf',
+
   liens: [
     { nom: 'GitHub', url: 'https://github.com/mod17t' },
     { nom: 'Codewars', url: 'https://www.codewars.com/users/mod17t' },
