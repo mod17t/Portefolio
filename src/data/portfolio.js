@@ -230,7 +230,7 @@ export const portfolio = {
       icone: 'boucle',
       nom: 'créer des automatisations',
       texte:
-        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: un skill, un agent ou une tâche planifiée s’en charge. Le temps gagné va aux problèmes qui demandent de la réflexion.",
+        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: j’écris un skill, je la confie à un agent ou je la planifie. Le temps gagné va aux problèmes qui demandent de la réflexion.",
     },
     {
       icone: 'etincelle',
