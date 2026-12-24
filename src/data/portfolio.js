@@ -85,7 +85,7 @@ export const portfolio = {
         "Tickets d'évolution : conception technique et développement des changements demandés",
         'Mise en place de nouvelles fonctionnalités',
       ],
-      technos: 'PHP (Zend Framework, Symfony), JavaScript (React Native), MySQL',
+      technos: 'PHP (Zend Framework, Symfony), JavaScript (React Native), MySQL, Docker, Docker Compose',
     },
     {
       id: 'detex',
@@ -138,7 +138,8 @@ export const portfolio = {
     {
       domaine: 'Je conteneurise et je déploie',
       liste: [
-        { nom: 'Docker', ou: ['aesmaly'] },
+        { nom: 'Docker', ou: ['gac', 'aesmaly'] },
+        { nom: 'Docker Compose', ou: ['gac'] },
         { nom: 'Nginx', ou: ['aesmaly'] },
         { nom: 'Dokploy', ou: ['aesmaly'] },
         { nom: 'Microsoft Azure' },
