@@ -213,7 +213,7 @@ export const portfolio = {
       icone: 'nuage',
       nom: 'la sécurité, le DevOps et le cloud',
       texte:
-        "J'aime mettre une application en ligne, automatiser son déploiement et comprendre comment la protéger. J'ai déployé le site de l'AESMALY sur un VPS avec Docker et Nginx, et une application Python sur Microsoft Azure avec GitHub Actions. Côté sécurité, je m'entraîne au pentest sur Root⁠-⁠Me, par exemple sur les injections SQL.",
+        "J'aime mettre une application en ligne, automatiser son déploiement et la protéger.",
     },
     {
       icone: 'boucle',
