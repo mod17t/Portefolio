@@ -48,7 +48,7 @@ export const portfolio = {
       titre: 'La transition',
       resume: 'Mon arrivée en France pour mes études',
       texte:
-        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience\u00a0: des amis venus de partout, et plein de personnes différentes auprès de qui apprendre, avec des histoires et des objectifs différents. Ça m’apprend à être autonome, ça me fait grandir, et je m’améliore de jour en jour.",
+        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience. Je me fais des amis venus de partout et j’apprends auprès de plein de personnes différentes, avec des histoires et des objectifs différents. J’apprends à être autonome, je m’améliore de jour en jour et je grandis.",
     },
     {
       id: 'bachelor',
