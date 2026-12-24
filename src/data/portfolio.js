@@ -158,7 +158,11 @@ export const portfolio = {
     },
     {
       domaine: 'Conception et méthode',
-      liste: [{ nom: 'UML', ou: ['detex'] }, { nom: 'Git' }, { nom: 'Méthodes Agile' }],
+      liste: [
+        { nom: 'UML', ou: ['detex'] },
+        { nom: 'Git', ou: ['gac'] },
+        { nom: 'Méthodes Agile', ou: ['gac'] },
+      ],
     },
   ],
   filtres: [
