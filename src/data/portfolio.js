@@ -6,7 +6,7 @@ export const portfolio = {
   nom: 'Modibo Abdoul Kader Toure',
   titre: 'Je suis développeur à Lyon',
   intro:
-    "Ce qui me passionne\u00a0: le développement d’applications, le DevOps et le cloud. En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et sur l’application mobile en React Native. En parallèle, je prépare un Bachelor Concepteur Développeur d’Applications Numériques à l’IPI Lyon.",
+    "Ce qui me passionne\u00a0: le développement d’applications, le DevOps et le cloud. En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et sur l’application mobile en React Native, tout en préparant un Bachelor Concepteur Développeur d’Applications Numériques à l’IPI Lyon.",
 
   email: 'm.toure11@edu.igensia.com',
 
@@ -48,7 +48,7 @@ export const portfolio = {
       titre: 'La transition',
       resume: 'Mon arrivée en France pour mes études',
       texte:
-        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience. Je me fais des amis venus de partout et j’apprends auprès de plein de personnes différentes, avec des histoires et des objectifs différents. J’apprends à être autonome, je m’améliore de jour en jour et je grandis.",
+        "J’ai quitté Bamako pour venir étudier à Lyon, et c’est une très belle expérience\u00a0: des amis venus de partout, et plein de personnes différentes auprès de qui apprendre, avec des histoires et des objectifs différents. Ça m’apprend à être autonome, ça me fait grandir, et je m’améliore de jour en jour.",
     },
     {
       id: 'bachelor',
@@ -57,7 +57,7 @@ export const portfolio = {
       titre: "Bachelor Concepteur Développeur d’Applications Numériques",
       resume: "À l’IPI Lyon, depuis octobre 2024",
       texte:
-        "Je me forme au développement full stack et au DevOps, avec une immersion progressive en entreprise.",
+        "Une formation au développement full stack et au DevOps, avec une immersion progressive en entreprise.",
       points: [
         'Développement front\u2060-\u2060end et back\u2060-\u2060end',
         "Conception d’applications sécurisées et programmation orientée objet",
@@ -72,11 +72,11 @@ export const portfolio = {
       titre: 'AESMALY',
       resume: 'Développeur web en stage à Lyon',
       texte:
-        "J’ai conçu, développé et déployé le site de l’Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les demandes de contact.\nJ’étais fier de le voir en ligne, et content d’être utile aux étudiants et aux jeunes Maliens de Lyon. Quand j’ai vu de vraies personnes s’en servir, ça a été un déclic\u00a0: j’ai eu envie de continuer dans ce métier.",
+        "J’ai conçu, développé et déployé le site de l’Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les demandes de contact.\nJ’étais fier de le voir en ligne, et content d’être utile aux étudiants et aux jeunes Maliens de Lyon. Voir de vraies personnes s’en servir a été un déclic\u00a0: ça m’a donné envie de continuer dans ce métier.",
       points: [
-        "J’ai développé l’interface avec React et Tailwind CSS",
-        "J’ai conteneurisé le site avec Docker et Nginx",
-        "J’ai mis en place le déploiement continu sur un VPS avec Dokploy",
+        "Développement de l’interface avec React et Tailwind CSS",
+        "Conteneurisation avec Docker et Nginx",
+        "Déploiement continu sur un VPS avec Dokploy",
       ],
       technos: 'React, Tailwind CSS, Docker, Nginx, Dokploy',
       liens: [
@@ -94,9 +94,9 @@ export const portfolio = {
       texte:
         "Je participe à la conception technique, au développement et à la maintenance d’un logiciel SaaS de gestion de flotte automobile, côté back\u2060-\u2060end et côté application mobile. L’éditeur compte plus de 150 salariés.",
       points: [
-        "Tickets d’anomalie\u00a0: j’analyse et je corrige des bugs",
-        "Tickets d’évolution\u00a0: je conçois et je développe les changements demandés",
-        'Je mets en place de nouvelles fonctionnalités',
+        "Tickets d’anomalie\u00a0: analyse et correction de bugs",
+        "Tickets d’évolution\u00a0: conception technique et développement des changements demandés",
+        'Mise en place de nouvelles fonctionnalités',
       ],
       technos: 'PHP (Zend Framework, Symfony), JavaScript (React Native), MySQL, Docker, Docker Compose',
     },
@@ -107,7 +107,7 @@ export const portfolio = {
       titre: 'DeteX',
       resume: "Logiciel de détection d’objets par caméra, projet académique en cours",
       texte:
-        "Je travaille sur un logiciel de vidéosurveillance intelligente. Il analyse les flux des caméras, détecte les objets choisis par le gestionnaire et le prévient par e\u2060-\u2060mail.",
+        "DeteX est un logiciel de vidéosurveillance intelligente. Il analyse les flux des caméras, détecte les objets choisis par le gestionnaire et le prévient par e\u2060-\u2060mail.",
       points: [
         'Détection réglable pour chaque caméra\u00a0: port du casque, téléphone, vélo, trottinette',
         'Règles horaires et alertes que le gestionnaire active lui\u2060-\u2060même',
@@ -121,7 +121,7 @@ export const portfolio = {
   // `ou` : les étapes du parcours (id) où la compétence a servi. Il alimente les filtres.
   competences: [
     {
-      domaine: 'Je développe des back\u2060-\u2060ends',
+      domaine: 'Développer des back\u2060-\u2060ends',
       liste: [
         { nom: 'PHP', ou: ['gac'] },
         { nom: 'Zend Framework', ou: ['gac'] },
@@ -132,7 +132,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Je crée des interfaces web et mobiles',
+      domaine: 'Créer des interfaces web et mobiles',
       liste: [
         { nom: 'JavaScript', ou: ['gac', 'aesmaly'] },
         { nom: 'TypeScript' },
@@ -142,14 +142,14 @@ export const portfolio = {
       ],
     },
     {
-      domaine: 'Je travaille avec des bases de données',
+      domaine: 'Travailler avec des bases de données',
       liste: [
         { nom: 'MySQL', ou: ['gac'] },
         { nom: 'PostgreSQL', ou: ['detex'] },
       ],
     },
     {
-      domaine: 'Je conteneurise et je déploie',
+      domaine: 'Conteneuriser et déployer',
       liste: [
         { nom: 'Docker', ou: ['gac', 'aesmaly'] },
         { nom: 'Docker Compose', ou: ['gac'] },
@@ -159,7 +159,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: "J’automatise et j’explore l’IA",
+      domaine: "Automatiser et explorer l’IA",
       liste: [
         { nom: 'Harness (Claude, Antigravity)' },
         { nom: 'Écriture de skills' },
@@ -172,7 +172,7 @@ export const portfolio = {
       ],
     },
     {
-      domaine: "Je conçois et je m’organise",
+      domaine: "Concevoir et s’organiser",
       liste: [
         { nom: 'UML', ou: ['detex'] },
         { nom: 'Git', ou: ['gac'] },
@@ -192,7 +192,7 @@ export const portfolio = {
       salut: 'Hello',
       code: 'en',
       nom: 'Anglais, niveau C2',
-      niveau: "C’est ma seconde langue\u00a0: je l’utilise au travail et avec mes amis du monde entier.",
+      niveau: "C’est ma seconde langue, au travail comme avec mes amis du monde entier.",
     },
   ],
 
@@ -202,13 +202,13 @@ export const portfolio = {
       icone: 'sommet',
       nom: 'le développement personnel',
       texte:
-        "Je veux m’améliorer chaque jour et devenir la meilleure version de moi\u2060-\u2060même. Pour y arriver, je lis, je m’instruis et je fais du sport. Tout ce qui suit va dans ce sens.",
+        "Je veux m’améliorer chaque jour et devenir la meilleure version de moi\u2060-\u2060même. Pour y arriver\u00a0: lire, m’instruire et faire du sport. Tout ce qui suit va dans ce sens.",
     },
     {
       icone: 'code',
       nom: 'relever des challenges de code',
       texte:
-        "J’aime chercher une solution, la faire fonctionner, puis la simplifier. Je m’entraîne sur LeetCode, Codewars et Level Up, une plateforme que j’ai développée avec Claude. Elle me propose un parcours de formation personnalisé et corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL.",
+        "J’aime chercher une solution, la faire fonctionner, puis la simplifier. Mes terrains d’entraînement\u00a0: LeetCode, Codewars et Level Up, ma propre plateforme, développée avec Claude. Elle me propose un parcours de formation personnalisé et corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL.",
       liens: [
         { nom: 'Voir Level Up sur GitHub', url: 'https://github.com/mod17t/level-up' },
         { nom: 'Mon profil Codewars', url: 'https://www.codewars.com/users/mod17t' },
@@ -218,7 +218,7 @@ export const portfolio = {
       icone: 'cube',
       nom: 'construire des choses',
       texte:
-        "Ce qui me plaît, c’est de partir d’une idée et d’aboutir à un outil dont les gens se servent. J’ai mis en ligne le site d’une association et je travaille maintenant sur DeteX, un logiciel de détection d’objets. Chaque projet m’apprend quelque chose que je réutilise dans le suivant.",
+        "Ce qui me plaît, c’est de partir d’une idée et d’aboutir à un outil dont les gens se servent. Après avoir mis en ligne le site d’une association, je travaille maintenant sur DeteX, un logiciel de détection d’objets. Chaque projet m’apprend quelque chose qui me sert dans le suivant.",
     },
     {
       icone: 'nuage',
@@ -230,32 +230,32 @@ export const portfolio = {
       icone: 'boucle',
       nom: 'créer des automatisations',
       texte:
-        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: j’écris un skill, je la confie à un agent ou je la planifie. Le temps gagné, je le consacre aux problèmes qui demandent de la réflexion.",
+        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: un skill, un agent ou une tâche planifiée s’en charge. Le temps gagné va aux problèmes qui demandent de la réflexion.",
     },
     {
       icone: 'etincelle',
       nom: "explorer avec l’IA",
       texte:
-        "Je teste de nouveaux outils pour voir jusqu’où ils peuvent aller. Je configure des agents, je soigne le contexte que je leur donne et je cherche à obtenir plus avec moins de tokens. C’est un domaine qui change vite, et c’est ce qui me donne envie d’y revenir.\nJe m’en sers aussi pour créer de nombreux outils et petites applis qui facilitent mon quotidien, par exemple pour suivre mes entraînements à la salle ou m’aider dans mes études. Vous pouvez en voir une partie sur mon GitHub.",
+        "Je teste de nouveaux outils pour voir jusqu’où ils peuvent aller\u00a0: configurer des agents, soigner le contexte que je leur donne, obtenir plus avec moins de tokens. C’est un domaine qui change vite, et c’est ce qui me donne envie d’y revenir.\nL’IA me sert aussi à créer de nombreux outils et petites applis qui facilitent mon quotidien, par exemple pour suivre mes entraînements à la salle ou m’aider dans mes études. Vous pouvez en voir une partie sur mon GitHub.",
       liens: [{ nom: 'Mon profil GitHub', url: 'https://github.com/mod17t' }],
     },
     {
       icone: 'ballon',
       nom: 'faire du basket',
       texte:
-        "J’y joue depuis que je suis très jeune. Ça m’aide à améliorer ma concentration, et ça me détend.",
+        "J’y joue depuis mon plus jeune âge. Ça m’aide à améliorer ma concentration, et ça me détend.",
     },
     {
       icone: 'chaussure',
       nom: 'courir',
       texte:
-        "Ça me vide la tête. Je cours aussi pour l’endurance\u00a0: pour ma santé et pour mon souffle.",
+        "Ça me vide la tête, et ça travaille mon endurance, pour ma santé et pour mon souffle.",
     },
     {
       icone: 'haltere',
       nom: 'aller à la salle de sport',
       texte:
-        "J’y vais pour rester en bonne santé, mieux me concentrer et garder un bon physique. J’y retrouve aussi ce que j’aime dans le code\u00a0: la régularité, la patience et des progrès qui finissent par se voir.",
+        "J’y vais pour rester en bonne santé, mieux me concentrer et garder un bon physique. Et comme dans le code, j’aime y retrouver la régularité, la patience et des progrès qui finissent par se voir.",
     },
   ],
 }
