@@ -178,7 +178,7 @@ export const portfolio = {
     {
       salut: 'Hello',
       code: 'en',
-      nom: 'Anglais',
+      nom: 'Anglais, niveau C2',
       niveau: "C'est ma seconde langue : je l'utilise au travail et pour discuter avec mes amis du monde entier.",
     },
   ],
