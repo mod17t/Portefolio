@@ -151,6 +151,7 @@ export const portfolio = {
       domaine: "J'automatise et j'explore l'IA",
       liste: [
         { nom: 'Harness (Claude, Antigravity)' },
+        { nom: 'Écriture de skills' },
         { nom: "Configuration d'agents" },
         { nom: 'Automatisation' },
         { nom: 'YOLO', ou: ['detex'] },
