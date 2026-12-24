@@ -23,7 +23,12 @@ export default function Passions() {
   return (
     <section className="cadre passions" id="passions">
       <div className="passage" data-fil="passage">
-        <h2>J’adore</h2>
+        <h2>
+          J’adore
+          <span className="emoji" data-apparait aria-hidden="true">
+            🤩
+          </span>
+        </h2>
       </div>
       <ul>
         {portfolio.passions.map(({ icone, nom, texte, liens }) => (

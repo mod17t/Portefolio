@@ -28,6 +28,9 @@ export default function Nom() {
           {lettre === ' ' ? '\u00a0' : lettre}
         </span>
       ))}
+      <span className="emoji" aria-hidden="true">
+        😄
+      </span>
     </h1>
   )
 }
