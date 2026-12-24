@@ -6,7 +6,7 @@ export const portfolio = {
   nom: 'Modibo Abdoul Kader Toure',
   titre: 'Je suis développeur à Lyon',
   intro:
-    "En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et sur l’application mobile en React Native. En parallèle, je prépare un Bachelor Concepteur Développeur d’Applications Numériques à l’IPI Lyon. Ce qui me passionne\u00a0: le développement d’applications, le DevOps et le cloud.",
+    "Ce qui me passionne\u00a0: le développement d’applications, le DevOps et le cloud. En alternance chez GAC Software, je travaille sur le back\u2060-\u2060end PHP et sur l’application mobile en React Native. En parallèle, je prépare un Bachelor Concepteur Développeur d’Applications Numériques à l’IPI Lyon.",
 
   email: 'm.toure11@edu.igensia.com',
 
@@ -63,9 +63,9 @@ export const portfolio = {
       texte:
         "J’ai conçu, développé et déployé le site de l’Association des Étudiants et Jeunes Maliens de Lyon. Il présente ses activités, facilite les adhésions et centralise les demandes de contact.",
       points: [
-        "Développement de l’interface avec React et Tailwind CSS",
-        'Conteneurisation avec Docker et Nginx',
-        'Déploiement continu sur un VPS avec Dokploy',
+        "J’ai développé l’interface avec React et Tailwind CSS",
+        "J’ai conteneurisé le site avec Docker et Nginx",
+        "J’ai mis en place le déploiement continu sur un VPS avec Dokploy",
       ],
       technos: 'React, Tailwind CSS, Docker, Nginx, Dokploy',
       liens: [
@@ -81,11 +81,11 @@ export const portfolio = {
       titre: 'GAC Software',
       resume: 'Développeur en alternance à Lyon',
       texte:
-        "Chez cet éditeur de plus de 150 salariés, je participe à la conception technique, au développement et à la maintenance d’un logiciel SaaS de gestion de flotte automobile, côté back\u2060-\u2060end et côté application mobile.",
+        "Je participe à la conception technique, au développement et à la maintenance d’un logiciel SaaS de gestion de flotte automobile, côté back\u2060-\u2060end et côté application mobile. L’éditeur compte plus de 150 salariés.",
       points: [
-        "Tickets d’anomalie\u00a0: analyse et correction de bugs",
-        "Tickets d’évolution\u00a0: conception technique et développement des changements demandés",
-        'Mise en place de nouvelles fonctionnalités',
+        "Tickets d’anomalie\u00a0: j’analyse et je corrige des bugs",
+        "Tickets d’évolution\u00a0: je conçois et je développe les changements demandés",
+        'Je mets en place de nouvelles fonctionnalités',
       ],
       technos: 'PHP (Zend Framework, Symfony), JavaScript (React Native), MySQL, Docker, Docker Compose',
     },
@@ -96,7 +96,7 @@ export const portfolio = {
       titre: 'DeteX',
       resume: "Logiciel de détection d’objets par caméra, projet académique en cours",
       texte:
-        "DeteX est un logiciel de vidéosurveillance intelligente. Il analyse les flux des caméras, détecte les objets choisis par le gestionnaire et le prévient par e\u2060-\u2060mail.",
+        "Je travaille sur un logiciel de vidéosurveillance intelligente. Il analyse les flux des caméras, détecte les objets choisis par le gestionnaire et le prévient par e\u2060-\u2060mail.",
       points: [
         'Détection réglable pour chaque caméra\u00a0: port du casque, téléphone, vélo, trottinette',
         'Règles horaires et alertes que le gestionnaire active lui\u2060-\u2060même',
@@ -191,13 +191,13 @@ export const portfolio = {
       icone: 'sommet',
       nom: 'le développement personnel',
       texte:
-        "Je cherche à m’améliorer chaque jour et à devenir la meilleure version de moi\u2060-\u2060même. Pour y arriver, je lis, je m’instruis et je fais du sport. Tout ce qui suit va dans ce sens.",
+        "Je veux m’améliorer chaque jour et devenir la meilleure version de moi\u2060-\u2060même. Pour y arriver, je lis, je m’instruis et je fais du sport. Tout ce qui suit va dans ce sens.",
     },
     {
       icone: 'code',
       nom: 'relever des challenges de code',
       texte:
-        "Je m’entraîne sur LeetCode, Codewars et Level Up, une plateforme que j’ai développée avec Claude. Elle me propose un parcours de formation personnalisé et corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL. J’aime chercher une solution, la faire fonctionner, puis la simplifier.",
+        "J’aime chercher une solution, la faire fonctionner, puis la simplifier. Je m’entraîne sur LeetCode, Codewars et Level Up, une plateforme que j’ai développée avec Claude. Elle me propose un parcours de formation personnalisé et corrige automatiquement mes exercices en PHP, Python, Java, C, assembleur et SQL.",
       liens: [
         { nom: 'Voir Level Up sur GitHub', url: 'https://github.com/mod17t/level-up' },
         { nom: 'Mon profil Codewars', url: 'https://www.codewars.com/users/mod17t' },
@@ -219,7 +219,7 @@ export const portfolio = {
       icone: 'boucle',
       nom: 'créer des automatisations',
       texte:
-        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: j’écris un skill, je la confie à un agent ou je la planifie. Le temps gagné va aux problèmes qui demandent de la réflexion.",
+        "Quand une tâche revient souvent, je cherche à ne plus la faire à la main\u00a0: j’écris un skill, je la confie à un agent ou je la planifie. Le temps gagné, je le consacre aux problèmes qui demandent de la réflexion.",
     },
     {
       icone: 'etincelle',
@@ -232,13 +232,13 @@ export const portfolio = {
       icone: 'ballon',
       nom: 'faire du basket',
       texte:
-        "J’aime en faire, et j’y joue depuis que je suis très jeune. Ça m’aide à améliorer ma concentration, et ça me détend.",
+        "J’y joue depuis que je suis très jeune. Ça m’aide à améliorer ma concentration, et ça me détend.",
     },
     {
       icone: 'haltere',
       nom: 'aller à la salle de sport',
       texte:
-        "J’y vais pour rester en bonne santé, améliorer ma concentration et garder un bon physique. J’y retrouve aussi ce que j’aime dans le code\u00a0: la régularité, la patience et des progrès qui finissent par se voir.",
+        "J’y vais pour rester en bonne santé, mieux me concentrer et garder un bon physique. J’y retrouve aussi ce que j’aime dans le code\u00a0: la régularité, la patience et des progrès qui finissent par se voir.",
     },
   ],
 }
