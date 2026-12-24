@@ -189,7 +189,7 @@ export const portfolio = {
       icone: 'sommet',
       nom: 'le développement personnel',
       texte:
-        "Je cherche à m'améliorer chaque jour et à devenir la meilleure version de moi-même. Apprendre, coder, construire, faire du sport : tout ce qui suit va dans ce sens.",
+        "Je cherche à m'améliorer chaque jour et à devenir la meilleure version de moi-même. Pour y arriver, je lis, je m'éduque et je fais du sport. Tout ce qui suit va dans le même sens.",
     },
     {
       icone: 'code',
